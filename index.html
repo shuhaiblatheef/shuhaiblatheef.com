@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Digital Marketing Freelancer in Dubai | SEO &amp; Social Media Expert – Shuhaib Latheef</title>
-<meta name="description" content="Shuhaib Latheef is an affordable digital marketing freelancer in Dubai, UAE — SEO, social media marketing, Google &amp; Meta Ads, web design and AI marketing. Message on WhatsApp for a free proposal.">
+<title>Digital Marketing Freelancer in Dubai, UAE | Shuhaib Latheef</title>
+<meta name="description" content="Affordable digital marketing freelancer in Dubai, UAE: SEO, social media, Google &amp; Meta Ads, web design and AI marketing. Get a free proposal on WhatsApp.">
 <meta name="keywords" content="digital marketing freelancer Dubai, freelance digital marketer Dubai, affordable digital marketing freelancer, SEO freelancer Dubai, social media marketing freelancer Dubai, Google Ads freelancer Dubai, Meta ads expert Dubai, web designer freelancer Dubai, AI marketing Dubai, digital marketing UAE">
 <link rel="canonical" href="https://shuhaiblatheef.com/">
 <meta property="og:type" content="website">
@@ -59,6 +59,40 @@ nav{display:flex;align-items:center;justify-content:space-between;gap:20px;paddi
 @media(max-width:900px){.links,.nav-cta{display:none}.menu{display:grid;place-items:center}
  .links.open{display:flex;flex-direction:column;position:absolute;top:100%;left:0;right:0;background:#000;padding:20px max(5vw,18px) 28px;gap:18px;border-bottom:1px solid var(--line);font-size:20px}}
 
+/* mega menu */
+.has-mega{display:flex;align-items:center;gap:4px}
+.mm-tog{display:none;background:none;border:0;color:#fff;font-size:18px;width:44px;height:44px;cursor:pointer;transition:transform .3s}
+.mega-panel{position:absolute;left:max(5vw,18px);right:max(5vw,18px);top:calc(100% + 1px);background:rgba(6,10,14,.97);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:0 0 24px 24px;padding:26px;box-shadow:0 40px 80px -30px rgba(0,0,0,.8),0 0 0 1px rgba(102,252,241,.06);opacity:0;visibility:hidden;transform:translateY(-10px);transition:opacity .2s .15s,transform .2s .15s,visibility 0s .35s;z-index:60}
+.has-mega:hover .mega-panel,.has-mega:focus-within .mega-panel{opacity:1;visibility:visible;transform:none;transition:opacity .25s,transform .25s,visibility 0s}
+.has-mega:hover>a{color:var(--cy)}
+.mm-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) 230px;gap:10px 18px}
+.mm-col{padding:12px;border-radius:16px;transition:background .25s}
+.mm-col:hover{background:rgba(102,252,241,.06)}
+.mm-h{display:flex;gap:12px;align-items:center;text-decoration:none;color:#fff}
+.mm-h b{display:block;font-weight:500;font-size:16px}.mm-h small{display:block;color:#8a8a8a;font-size:13px}
+.mm-ic{flex:none;width:40px;height:40px;border-radius:12px;background:#1a1a1a;display:grid;place-items:center;color:var(--cy);transition:all .35s cubic-bezier(.3,1.6,.5,1)}
+.mm-ic svg{width:20px;height:20px}
+.mm-col:hover .mm-ic{background:var(--cy);color:#000;transform:rotate(-8deg) scale(1.08)}
+.mm-col ul{list-style:none;margin:10px 0 0 52px;padding:0;display:grid;gap:6px}
+.links .mm-col ul a{font-size:14px;color:#aaa;text-decoration:none;transition:color .2s,padding .2s}
+.links .mm-col ul a:hover{color:var(--cy);padding-left:4px}
+.mm-promo{grid-column:4;grid-row:1/3;border-radius:18px;background:radial-gradient(circle at 50% 30%,#0f3a38,#0a0f14 75%);border:1px solid rgba(102,252,241,.2);padding:18px;display:flex;flex-direction:column;gap:6px;text-decoration:none;color:#fff;overflow:hidden}
+.mm-promo img{width:70%;margin:0 auto 6px;animation:float 5s ease-in-out infinite}
+.mm-promo b{font-weight:500}.mm-promo small{color:#9fb3bd;font-size:13px}
+.mm-promo span{margin-top:auto;color:var(--cy);font-size:14px}
+.links .mm-all{display:inline-block;margin:16px 12px 0;color:var(--cy);font-size:14px}
+@media(max-width:900px){
+ .has-mega{flex-wrap:wrap}
+ .mm-tog{display:block}
+ .has-mega.mopen .mm-tog{transform:rotate(180deg)}
+ .mega-panel{position:static;opacity:1;visibility:visible;transform:none;display:none;width:100%;padding:10px 0 0;border:0;background:none;box-shadow:none;backdrop-filter:none;transition:none}
+ .has-mega.mopen .mega-panel{display:block}
+ .mm-grid{grid-template-columns:1fr;gap:4px}
+ .mm-promo{display:none}
+ .mm-col ul{margin-left:52px}
+}
+
+@media(max-width:900px){.links.open{max-height:calc(100vh - 72px);overflow-y:auto;overscroll-behavior:contain}}
 /* hero */
 .hero-top{position:relative;overflow:hidden;background:#030611;color:#fff;padding:clamp(36px,6vw,80px) max(5vw,18px) clamp(28px,4vw,56px)}
 .hint{color:#66FCF1;opacity:.85;animation:hintp 2.4s ease-in-out infinite}@keyframes hintp{50%{opacity:.35}}@media(max-width:700px){.hint{display:none}}
@@ -211,6 +245,7 @@ nav{display:flex;align-items:center;justify-content:space-between;gap:20px;paddi
 .card:hover .wm{opacity:.12}
 .card .num{position:absolute;top:24px;right:28px;font-size:14px;color:#5d5d5d;transition:color .3s}
 .card:hover .num{color:var(--cy)}
+.chips a{font-size:14px;padding:6px 12px;border:1px solid var(--line);border-radius:999px;color:#d4d4d4;text-decoration:none;transition:transform .35s cubic-bezier(.3,1.6,.5,1),border-color .3s,color .3s,background .3s;transition-delay:calc(var(--i) * 40ms)}.card:hover .chips a{transform:translateY(-4px);border-color:rgba(102,252,241,.5);color:#fff}.chips a:hover{background:var(--cy)!important;color:#000!important}
 .chips span{transition:transform .35s cubic-bezier(.3,1.6,.5,1),border-color .3s,color .3s,background .3s;transition-delay:calc(var(--i) * 40ms)}
 .card:hover .chips span{transform:translateY(-4px);border-color:rgba(102,252,241,.5);color:#fff;background:rgba(102,252,241,.06)}
 .chips span:hover{background:var(--cy)!important;color:#000!important}
@@ -293,7 +328,7 @@ details p{color:var(--mut);padding:0 56px 24px 0}
 @media(max-width:860px){.cta-grid{grid-template-columns:1fr}.game{aspect-ratio:4/4.4}}
 /* footer */
 footer{padding:clamp(56px,7vw,96px) max(5vw,18px) 32px}
-.f-grid{display:grid;grid-template-columns:minmax(0,1.6fr) repeat(2,minmax(0,1fr));gap:40px}
+.f-grid{display:grid;grid-template-columns:minmax(0,1.5fr) repeat(3,minmax(0,1fr));gap:36px}
 .f-grid img{height:40px;width:auto}
 .f-grid h4{margin:0 0 14px;font-size:15px;color:var(--mut);font-weight:500}
 .f-grid ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
@@ -315,9 +350,11 @@ footer{padding:clamp(56px,7vw,96px) max(5vw,18px) 32px}
  <nav aria-label="Main">
   <a class="logo" href="#top" aria-label="Shuhaib home"><img src="logo.png" alt="Shuhaib Latheef – digital marketing freelancer Dubai"></a>
   <ul class="links" id="links">
-   <li><a href="#services">Services</a></li>
+   <li><a href="about/index.html">About</a></li>
+   <li class="has-mega"><a href="services/index.html">Services</a><button class="mm-tog" aria-label="Show services" aria-expanded="false" aria-controls="mega">▾</button><div class="mega-panel" id="mega"><div class="mm-grid"><div class="mm-col"><a class="mm-h" href="services/seo-freelancer-dubai/index.html"><span class="mm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5M8 12l2 2 4-5"/></svg></span><span><b>SEO</b><small>Rank higher on Google</small></span></a><ul><li><a href="services/seo-freelancer-dubai/local-seo-dubai/index.html">Local SEO</a></li><li><a href="services/seo-freelancer-dubai/technical-seo-dubai/index.html">Technical &amp; On-Page SEO</a></li><li><a href="services/seo-freelancer-dubai/seo-content-link-building-dubai/index.html">SEO Content &amp; Link Building</a></li></ul></div><div class="mm-col"><a class="mm-h" href="services/social-media-marketing-dubai/index.html"><span class="mm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg></span><span><b>Social Media Marketing</b><small>Grow & engage your audience</small></span></a><ul><li><a href="services/social-media-marketing-dubai/instagram-marketing-dubai/index.html">Instagram Marketing</a></li><li><a href="services/social-media-marketing-dubai/tiktok-marketing-dubai/index.html">TikTok Marketing</a></li><li><a href="services/social-media-marketing-dubai/social-media-management-dubai/index.html">Social Media Management</a></li></ul></div><div class="mm-col"><a class="mm-h" href="services/ppc-freelancer-dubai/index.html"><span class="mm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M3 11l18-8-8 18-2-8-8-2z"/></svg></span><span><b>Google &amp; Meta Ads</b><small>Leads & sales from ads</small></span></a><ul><li><a href="services/ppc-freelancer-dubai/google-ads-dubai/index.html">Google Ads Management</a></li><li><a href="services/ppc-freelancer-dubai/meta-ads-dubai/index.html">Meta Ads (Facebook &amp; Instagram)</a></li><li><a href="services/ppc-freelancer-dubai/lead-generation-dubai/index.html">Lead Generation &amp; Retargeting</a></li></ul></div><div class="mm-col"><a class="mm-h" href="services/web-designer-dubai/index.html"><span class="mm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4M7 9l-2 2 2 2M17 9l2 2-2 2"/></svg></span><span><b>Web Design</b><small>Websites that convert</small></span></a><ul><li><a href="services/web-designer-dubai/wordpress-website-dubai/index.html">WordPress Websites</a></li><li><a href="services/web-designer-dubai/shopify-store-dubai/index.html">Shopify Stores</a></li><li><a href="services/web-designer-dubai/landing-page-design-dubai/index.html">Landing Pages</a></li></ul></div><div class="mm-col"><a class="mm-h" href="services/ai-marketing-dubai/index.html"><span class="mm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg></span><span><b>AI Marketing</b><small>Automate & scale with AI</small></span></a><ul><li><a href="services/ai-marketing-dubai/ai-chatbot-dubai/index.html">AI Chatbots</a></li><li><a href="services/ai-marketing-dubai/marketing-automation-dubai/index.html">Marketing Automation</a></li><li><a href="services/ai-marketing-dubai/ai-content-creation-dubai/index.html">AI Content &amp; Creatives</a></li></ul></div><div class="mm-col"><a class="mm-h" href="services/branding-content-dubai/index.html"><span class="mm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M12 2l3 7h7l-5.5 4.5L18 21l-6-4-6 4 1.5-7.5L2 9h7z"/></svg></span><span><b>Branding &amp; Content</b><small>Look premium everywhere</small></span></a><ul><li><a href="services/branding-content-dubai/logo-brand-identity-dubai/index.html">Logo &amp; Brand Identity</a></li><li><a href="services/branding-content-dubai/video-production-dubai/index.html">Video Production &amp; Reels</a></li><li><a href="services/branding-content-dubai/graphic-design-dubai/index.html">Graphic Design</a></li></ul></div><a class="mm-promo" href="https://wa.link/byz2fn" target="_blank" rel="noopener"><img src="img/robot-wave.webp" alt=""><b>Not sure what you need?</b><small>Message me on WhatsApp for a free plan.</small><span>Chat now →</span></a></div><a class="mm-all" href="services/index.html">View all services →</a></div></li>
    <li><a href="#process">Process</a></li>
    <li><a href="#tools">Tools</a></li>
+   <li><a href="blog/index.html">Blog</a></li>
    <li><a href="#faq">FAQ</a></li>
   </ul>
   <a class="btn btn-cy nav-cta" href="#contact">Let's talk</a>
@@ -398,7 +435,7 @@ footer{padding:clamp(56px,7vw,96px) max(5vw,18px) 32px}
   <div class="wrap">
    <div class="head">
     <div><span class="tag">What I offer</span><h2 id="s-h">Services that drive growth</h2></div>
-    <a class="btn btn-ol" href="#contact">Get a free consultation</a>
+    <a class="btn btn-ol" href="services/index.html">View all services</a>
    </div>
    <div class="svc" id="svc"></div>
   </div>
@@ -455,7 +492,8 @@ footer{padding:clamp(56px,7vw,96px) max(5vw,18px) 32px}
     <form class="news" id="news"><label for="em" class="sr" style="position:absolute;left:-9999px">Email</label><input id="em" type="email" placeholder="Your email" required><button class="btn btn-cy" type="submit">Subscribe</button></form>
     <p class="news-msg" id="newsmsg" aria-live="polite"></p>
    </div>
-   <div><h4>Menu</h4><ul><li><a href="#services">Services</a></li><li><a href="#process">Process</a></li><li><a href="#tools">Tools</a></li><li><a href="#faq">FAQ</a></li></ul></div>
+   <div><h4>Menu</h4><ul><li><a href="about/index.html">About</a></li><li><a href="#services">Services</a></li><li><a href="#process">Process</a></li><li><a href="#tools">Tools</a></li><li><a href="blog/index.html">Blog</a></li><li><a href="#faq">FAQ</a></li></ul></div>
+   <div><h4>Services</h4><ul><li><a href="services/seo-freelancer-dubai/index.html">SEO</a></li><li><a href="services/social-media-marketing-dubai/index.html">Social Media Marketing</a></li><li><a href="services/ppc-freelancer-dubai/index.html">Google &amp; Meta Ads</a></li><li><a href="services/web-designer-dubai/index.html">Web Design</a></li><li><a href="services/ai-marketing-dubai/index.html">AI Marketing</a></li><li><a href="services/branding-content-dubai/index.html">Branding &amp; Content</a></li></ul></div>
    <div><h4>Connect</h4><ul><li><a href="https://www.linkedin.com/in/shuhaib-latheef/">LinkedIn</a></li><li><a href="https://www.instagram.com/shuhaib_latheef/">Instagram</a></li><li><a href="https://www.facebook.com/shuhaiblatheef007">Facebook</a></li><li><a href="https://wa.link/byz2fn">WhatsApp</a></li><li><a href="mailto:hello@shuhaiblatheef.com">hello@shuhaiblatheef.com</a></li><li><a href="tel:+971507322034">+971 50 732 2034</a></li></ul></div>
   </div>
   <div class="legal"><span>© 2026 Shuhaib Latheef. All rights reserved.</span><span>shuhaiblatheef.com</span></div>
@@ -489,8 +527,10 @@ const ic={
  web:'<rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4M7 9l-2 2 2 2M17 9l2 2-2 2"/>',
  seo:'<circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5M8 12l2 2 4-5"/>'};
 const svc=[["brand","Brand Development","A clear, memorable brand — from identity and guidelines to your logo.",["Brand Identity","Brand Guidelines","Logo Design"]],["ads","Digital Marketing","Strategy and paid campaigns that bring the right people to your business.",["Marketing Strategy","Paid Advertising","SEO","Email Marketing"]],["soc","Social Media Marketing","Strategy, content and round-the-clock management that grow your audience.",["Social Media Strategy","Content Strategy","24/7 Platform Management","Analytics & Reporting"]],["seo","Content Production","Scroll-stopping visuals and video made for every platform.",["Graphic Design","Video Production","E-Commerce","Photography"]],["web","Web Design","Modern, fast websites that look great on every screen and turn visitors into leads.",["Website Design","WordPress","Shopify Stores","Landing Pages","SEO-Ready Build"]],["ai","AI Marketing","Smarter, faster marketing with AI — from content and creatives to chatbots and automation.",["AI Content & Creatives","AI Chatbots","Marketing Automation","AI Ad Optimization","Predictive Analytics"]]];
+const SVCURL={brand:'services/branding-content-dubai/index.html',ads:'services/ppc-freelancer-dubai/index.html',soc:'services/social-media-marketing-dubai/index.html',seo:'services/branding-content-dubai/index.html',web:'services/web-designer-dubai/index.html',ai:'services/ai-marketing-dubai/index.html'};
+const CHIP={'Brand Identity':'services/branding-content-dubai/logo-brand-identity-dubai/','Logo Design':'services/branding-content-dubai/logo-brand-identity-dubai/','Brand Guidelines':'services/branding-content-dubai/logo-brand-identity-dubai/','Marketing Strategy':'services/ppc-freelancer-dubai/','Paid Advertising':'services/ppc-freelancer-dubai/google-ads-dubai/','SEO':'services/seo-freelancer-dubai/','Email Marketing':'services/ai-marketing-dubai/marketing-automation-dubai/','Social Media Strategy':'services/social-media-marketing-dubai/','Content Strategy':'services/social-media-marketing-dubai/instagram-marketing-dubai/','24/7 Platform Management':'services/social-media-marketing-dubai/social-media-management-dubai/','Analytics & Reporting':'services/social-media-marketing-dubai/social-media-management-dubai/','Graphic Design':'services/branding-content-dubai/graphic-design-dubai/','Video Production':'services/branding-content-dubai/video-production-dubai/','E-Commerce':'services/web-designer-dubai/shopify-store-dubai/','Photography':'services/branding-content-dubai/video-production-dubai/','Website Design':'services/web-designer-dubai/','WordPress':'services/web-designer-dubai/wordpress-website-dubai/','Shopify Stores':'services/web-designer-dubai/shopify-store-dubai/','Landing Pages':'services/web-designer-dubai/landing-page-design-dubai/','SEO-Ready Build':'services/seo-freelancer-dubai/technical-seo-dubai/','AI Content & Creatives':'services/ai-marketing-dubai/ai-content-creation-dubai/','AI Chatbots':'services/ai-marketing-dubai/ai-chatbot-dubai/','Marketing Automation':'services/ai-marketing-dubai/marketing-automation-dubai/','AI Ad Optimization':'services/ppc-freelancer-dubai/meta-ads-dubai/','Predictive Analytics':'services/ai-marketing-dubai/'};
 const svgI=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">${ic[k]}</svg>`;
-$('#svc').innerHTML=svc.map((s,n)=>`<article class="card reveal" style="--i:${n}"><span class="num">0${n+1}</span><span class="wm" aria-hidden="true">${svgI(s[0])}</span><span class="ic">${svgI(s[0])}</span><h3>${s[1]}</h3><p>${s[2]}</p><div class="chips">${s[3].map((c,i)=>`<span style="--i:${i}">${c}</span>`).join('')}</div><a class="more" href="#contact">Discuss this <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></article>`).join('');
+$('#svc').innerHTML=svc.map((s,n)=>`<article class="card reveal" style="--i:${n}"><span class="num">0${n+1}</span><span class="wm" aria-hidden="true">${svgI(s[0])}</span><span class="ic">${svgI(s[0])}</span><h3>${s[1]}</h3><p>${s[2]}</p><div class="chips">${s[3].map((c,i)=>CHIP[c]?`<a href="${CHIP[c]}index.html" style="--i:${i}">${c}</a>`:`<span style="--i:${i}">${c}</span>`).join('')}</div><a class="more" href="${({'Brand Development':'services/branding-content-dubai/','Digital Marketing':'services/ppc-freelancer-dubai/','Social Media Marketing':'services/social-media-marketing-dubai/','Content Production':'services/branding-content-dubai/','Web Design':'services/web-designer-dubai/','AI Marketing':'services/ai-marketing-dubai/'})[s[1]]}index.html">Learn more <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></article>`).join('');
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&matchMedia('(hover:hover)').matches){
  document.querySelectorAll('.svc .card').forEach(c=>{
   c.addEventListener('pointerenter',()=>c.classList.add('live'));
@@ -696,6 +736,7 @@ const idle=()=>{const bg=g.createLinearGradient(0,0,0,GH);bg.addColorStop(0,'#05
 new IntersectionObserver(es=>{vis=es[0].isIntersecting}).observe(G);
 }
 
+document.querySelectorAll('.mm-tog').forEach(b=>b.addEventListener('click',()=>{const li=b.closest('.has-mega'),o=li.classList.toggle('mopen');b.setAttribute('aria-expanded',o)}));
 const menu=$('#menu'),links=$('#links');
 menu.onclick=()=>{const o=links.classList.toggle('open');menu.setAttribute('aria-expanded',o)};
 links.addEventListener('click',e=>{if(e.target.tagName==='A'){links.classList.remove('open');menu.setAttribute('aria-expanded',false)}});

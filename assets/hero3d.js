@@ -17,6 +17,7 @@ const CY = 0x66fcf1, VI = 0xb06bff;
 
 function supportsWebGL() { try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch (e) { return false; } }
 if (host && supportsWebGL()) init().catch(err => { console.warn('3D hero failed, using 2D', err); window.__3d = false; });
+else window.__3d = false;
 
 async function init() {
   const font = await new FontLoader().loadAsync(base + 'three/fonts/helvetiker_bold.typeface.json');
@@ -27,7 +28,7 @@ async function init() {
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.0;
   renderer.outputColorSpace = THREE.SRGBColorSpace;
-  const cv = renderer.domElement; cv.className = 'retro'; cv.setAttribute('aria-hidden', 'true'); cv.style.zIndex = 0;
+  const cv = renderer.domElement; cv.className = 'retro'; cv.setAttribute('aria-hidden', 'true'); cv.style.zIndex = 0; cv.style.opacity = 0; cv.style.transition = 'opacity .8s ease';
   host.prepend(cv);
 
   const scene = new THREE.Scene();
@@ -223,6 +224,7 @@ async function init() {
 
   // ---------- loop ----------
   window.__3d = true;
+  requestAnimationFrame(() => requestAnimationFrame(() => { cv.style.opacity = 1; }));
   document.querySelectorAll('#city,#cityF').forEach(c => c.style.display = 'none');
   let visible = true; new IntersectionObserver(es => { visible = es[0].isIntersecting; }).observe(host);
   const clock = new THREE.Clock(); const tmp = new THREE.Vector3(); const ease = t => 1 - Math.pow(1 - t, 3);

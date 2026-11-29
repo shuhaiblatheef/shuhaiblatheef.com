@@ -4,20 +4,49 @@
 
   // WhatsApp floating button on every page (added if the page doesn't have one)
   var WA = 'https://wa.me/971507322034?text=' + encodeURIComponent('Hi Shuhaib, I found you on shuhaiblatheef.com');
+  var BOT = '<svg class="wa-bot" viewBox="9 8 46 50" aria-hidden="true">'
+    + '<rect x="21" y="10" width="8" height="5" rx="1.5" fill="#e6eef2"/><rect x="35" y="10" width="8" height="5" rx="1.5" fill="#e6eef2"/>'
+    + '<rect x="10" y="25" width="5" height="10" rx="2" fill="#14b8ad"/><rect x="49" y="25" width="5" height="10" rx="2" fill="#14b8ad"/>'
+    + '<rect x="13" y="14" width="38" height="31" rx="8" fill="#f3f6f8"/>'
+    + '<rect x="13" y="38" width="38" height="7" rx="3" fill="#dbe3e8"/>'
+    + '<rect x="18" y="19" width="28" height="18" rx="5" fill="#0b1418"/>'
+    + '<g class="wa-eyes" fill="none" stroke="#66FCF1" stroke-width="2.6" stroke-linecap="round"><path d="M23 29q3-4 6 0"/><path d="M35 29q3-4 6 0"/><path d="M29 33q3 2.4 6 0" stroke-width="2"/></g>'
+    + '<rect x="22" y="45" width="20" height="8" rx="2" fill="#14b8ad"/>'
+    + '<g class="wa-phone"><rect x="38" y="33" width="15" height="24" rx="3.5" fill="#0b1418" stroke="#66FCF1" stroke-width="1.6"/>'
+    + '<circle cx="45.5" cy="44" r="4.6" fill="none" stroke="#66FCF1" stroke-width="1.5"/><path d="M42 48.6l.8-2.6" stroke="#66FCF1" stroke-width="1.5" stroke-linecap="round"/>'
+    + '<path d="M44 42.2c.3 1.4 1.4 2.6 2.9 3" stroke="#66FCF1" stroke-width="1.3" stroke-linecap="round" fill="none"/>'
+    + '<path d="M36 52a4 4 0 1 1 5 3.8" fill="none" stroke="#ffc928" stroke-width="3" stroke-linecap="round"/></g>'
+    + '</svg>';
   var css = document.createElement('style');
   css.textContent =
-    '.wa-float{position:fixed;right:20px;bottom:20px;z-index:60;width:58px;height:58px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.4);transition:transform .2s,bottom .3s}' +
-    '.wa-float:hover{transform:scale(1.08)}.wa-float svg{width:30px;height:30px;fill:#fff}' +
-    (TIDIO_KEY ? '.wa-float{bottom:100px}' : '');
+    'a.wa-float{position:fixed!important;right:18px!important;bottom:18px!important;z-index:60;width:64px!important;height:64px!important;border-radius:50%!important;display:grid!important;place-items:center;'
+    + 'background:radial-gradient(circle at 35% 30%,#1c3f3d,#06100f 70%)!important;border:1.5px solid rgba(102,252,241,.7);box-shadow:0 10px 30px rgba(0,0,0,.5),0 0 22px rgba(102,252,241,.35)!important;transition:transform .25s;animation:waBob 3.2s ease-in-out infinite;overflow:visible;text-decoration:none}'
+    + 'a.wa-float:hover{transform:scale(1.08)}'
+    + 'a.wa-float>svg:not(.wa-bot){display:none!important}'
+    + 'a.wa-float .wa-bot{width:46px!important;height:50px!important;fill:initial!important;overflow:visible}'
+    + 'a.wa-float::after{content:"";position:absolute;inset:-2px;border-radius:50%;border:2px solid #66FCF1;opacity:0;animation:waRing 3.2s ease-out infinite;pointer-events:none}'
+    + 'a.wa-float::before{content:"WhatsApp me";position:absolute;right:76px;top:50%;transform:translate(8px,-50%);white-space:nowrap;padding:8px 14px;border-radius:999px;background:#66FCF1;color:#031212;font:600 14px/1 -apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif;opacity:0;transition:.25s;pointer-events:none;box-shadow:0 8px 24px rgba(0,0,0,.4)}'
+    + 'a.wa-float:hover::before,a.wa-float.peek::before{opacity:1;transform:translate(0,-50%)}'
+    + '.wa-phone{transform-origin:45px 50px;animation:waCall 3.2s ease-in-out infinite}'
+    + '.wa-eyes{animation:waBlink 4.5s infinite;transform-origin:32px 29px}'
+    + '@keyframes waBob{50%{translate:0 -4px}}'
+    + '@keyframes waRing{0%,40%{opacity:0;transform:scale(1)}45%{opacity:.8}100%{opacity:0;transform:scale(1.45)}}'
+    + '@keyframes waCall{0%,40%,100%{transform:rotate(0)}44%,52%,60%{transform:rotate(-14deg)}48%,56%{transform:rotate(12deg)}}'
+    + '@keyframes waBlink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}'
+    + '@media(prefers-reduced-motion:reduce){a.wa-float,a.wa-float::after,.wa-phone,.wa-eyes{animation:none}}'
+    + '@media(max-width:600px){a.wa-float{width:56px!important;height:56px!important;right:14px!important;bottom:14px!important}a.wa-float .wa-bot{width:40px!important;height:44px!important}}';
   document.head.appendChild(css);
 
   function addWa() {
-    if (document.querySelector('.wa-float')) return;
-    var a = document.createElement('a');
-    a.className = 'wa-float'; a.href = WA; a.target = '_blank'; a.rel = 'noopener';
-    a.setAttribute('aria-label', 'Chat on WhatsApp');
-    a.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3.7.3 1.2.5 1.7.6.7.2 1.3.2 1.8.1.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4C2.7 15.6 2.2 13.8 2.2 12 2.2 6.6 6.6 2.2 12 2.2S21.8 6.6 21.8 12 17.4 21.8 12 21.8zM12 0C5.4 0 0 5.4 0 12c0 2.1.6 4.2 1.6 6L0 24l6.2-1.6c1.8 1 3.8 1.5 5.8 1.5 6.6 0 12-5.4 12-12S18.6 0 12 0z"/></svg>';
-    document.body.appendChild(a);
+    var a = document.querySelector('.wa-float');
+    if (!a) {
+      a = document.createElement('a');
+      a.className = 'wa-float'; a.href = WA; a.target = '_blank'; a.rel = 'noopener';
+      a.setAttribute('aria-label', 'Chat on WhatsApp');
+      document.body.appendChild(a);
+    }
+    a.innerHTML = BOT;
+    setTimeout(function () { a.classList.add('peek'); setTimeout(function () { a.classList.remove('peek'); }, 3500); }, 5000);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', addWa); else addWa();
 

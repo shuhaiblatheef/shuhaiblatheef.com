@@ -250,6 +250,7 @@ nav{display:flex;align-items:center;justify-content:space-between;gap:20px;paddi
 .step .pic::after{content:"";position:absolute;inset:6px;border-radius:12px;background:radial-gradient(circle at 50% 60%,#f4fffe,#eaf2f7 75%)}
 .step .pic img{position:relative;z-index:1;width:86%;height:86%;object-fit:contain;transform:scale(.55) rotate(-25deg) translateY(30px);opacity:0;transition:transform .9s cubic-bezier(.3,1.6,.5,1),opacity .5s}
 .step.on .pic img{transform:none;opacity:1;animation:floatS 4s ease-in-out infinite;animation-delay:calc(var(--d) * -.9s)}
+.step .pbot{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}.steps.has3d .pic img{display:none}
 @keyframes floatS{50%{transform:translateY(-10px) rotate(2deg)}}
 .step.on:hover .pic img{animation:wiggle .7s ease-in-out}
 @keyframes wiggle{20%{transform:rotate(-10deg) scale(1.08)}40%{transform:rotate(9deg) scale(1.1)}60%{transform:rotate(-6deg) scale(1.06)}80%{transform:rotate(3deg)}100%{transform:none}}
@@ -877,5 +878,6 @@ document.querySelectorAll('[data-count]').forEach(el=>co.observe(el));
 <script src="assets/tidio.js" defer></script>
 <script type="module" src="assets/hero3d.js"></script>
 <script type="module" src="assets/bot3d.js"></script>
+<script type="module" src="assets/procbots.js"></script>
 </body>
 </html>

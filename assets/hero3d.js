@@ -223,8 +223,18 @@ async function init() {
   });
 
   // ---------- loop ----------
+  // A still poster of this exact scene is already on screen, so start fully built (no re-build jump),
+  // pre-compile shaders off the critical path, then cross-fade once a few frames have rendered.
+  const hasPoster = document.documentElement.classList.contains('nogpu');
+  if (hasPoster) {
+    towerInfo.forEach(t => { t.p = .999; t.delay = 0; });
+    lmList.forEach(o => { o.userData.p = .999; o.userData.delay = 0; });
+    letters.children.forEach(pv => { pv.userData.p = .999; pv.userData.delay = 0; });
+  }
+  try { if (renderer.compileAsync) await renderer.compileAsync(scene, camera); else renderer.compile(scene, camera); } catch (e) {}
   window.__3d = true;
-  requestAnimationFrame(() => requestAnimationFrame(() => { cv.style.opacity = 1; }));
+  let shown = 0; const reveal = () => { if (++shown < 6) return requestAnimationFrame(reveal); cv.style.transition = 'opacity .9s ease'; cv.style.opacity = 1; };
+  requestAnimationFrame(reveal);
   document.querySelectorAll('#city,#cityF').forEach(c => c.style.display = 'none');
   let visible = true; new IntersectionObserver(es => { visible = es[0].isIntersecting; }).observe(host);
   const clock = new THREE.Clock(); const tmp = new THREE.Vector3(); const ease = t => 1 - Math.pow(1 - t, 3);

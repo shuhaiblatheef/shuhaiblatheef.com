@@ -51,8 +51,15 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', addWa); else addWa();
 
   if (!TIDIO_KEY) return;
-  var s = document.createElement('script');
-  s.src = 'https://code.tidio.co/' + TIDIO_KEY + '.js';
-  s.async = true;
-  document.body ? document.body.appendChild(s) : document.head.appendChild(s);
+  // Load Tidio after the visitor's first interaction so it doesn't slow the first page load.
+  var loaded = false, evs = ['pointermove', 'pointerdown', 'touchstart', 'scroll', 'wheel', 'keydown'];
+  function loadTidio() {
+    if (loaded) return; loaded = true;
+    evs.forEach(function (e) { removeEventListener(e, loadTidio); });
+    var s = document.createElement('script');
+    s.src = 'https://code.tidio.co/' + TIDIO_KEY + '.js';
+    s.async = true;
+    document.body.appendChild(s);
+  }
+  evs.forEach(function (e) { addEventListener(e, loadTidio, { passive: true }); });
 })();

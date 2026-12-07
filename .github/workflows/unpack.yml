@@ -19,7 +19,7 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Replace source with uploaded site.zip
         if: hashFiles('site.zip') != ''
         run: |
@@ -32,10 +32,10 @@ jobs:
           git add -A
           git commit -q -m "Update website source from site.zip" || echo "No changes"
           git push
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         if: hashFiles('package.json') != ''
         with:
-          node-version: 20
+          node-version: 22
       - name: Build site (npm run build)
         if: hashFiles('package.json') != ''
         run: npm run build
@@ -44,7 +44,7 @@ jobs:
         run: echo "shuhaiblatheef.com" > dist/CNAME
       - uses: actions/configure-pages@v5
         if: hashFiles('package.json') != ''
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v4
         if: hashFiles('package.json') != ''
         with:
           path: dist

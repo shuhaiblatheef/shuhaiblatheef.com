@@ -1,21 +1,53 @@
-name: Unpack site.zip
+# Builds the website with Node.js and publishes it to GitHub Pages.
+# If a site.zip is uploaded, its contents replace the project source first.
+name: Build & deploy website
 on:
   push:
-    paths: ['site.zip']
+    branches: [main]
   workflow_dispatch:
 permissions:
   contents: write
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
 jobs:
-  unpack:
+  build-deploy:
     runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
-      - name: Unzip and commit
+      - name: Replace source with uploaded site.zip
+        if: hashFiles('site.zip') != ''
         run: |
-          unzip -o site.zip -d .
-          git rm -q site.zip
           git config user.name "github-actions[bot]"
-          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          mkdir -p /tmp/new && unzip -q -o site.zip -d /tmp/new
+          git ls-files | grep -v -E '^CNAME$' | xargs -r git rm -q
+          cp -a /tmp/new/. .
+          rm -f site.zip
           git add -A
-          git commit -m "Unpack site.zip" || echo nothing
+          git commit -q -m "Update website source from site.zip" || echo "No changes"
           git push
+      - uses: actions/setup-node@v4
+        if: hashFiles('package.json') != ''
+        with:
+          node-version: 20
+      - name: Build site (npm run build)
+        if: hashFiles('package.json') != ''
+        run: npm run build
+      - name: Keep custom domain
+        if: hashFiles('package.json') != ''
+        run: echo "shuhaiblatheef.com" > dist/CNAME
+      - uses: actions/configure-pages@v5
+        if: hashFiles('package.json') != ''
+      - uses: actions/upload-pages-artifact@v3
+        if: hashFiles('package.json') != ''
+        with:
+          path: dist
+      - id: deployment
+        if: hashFiles('package.json') != ''
+        uses: actions/deploy-pages@v4

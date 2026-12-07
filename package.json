@@ -1,0 +1,13 @@
+{
+  "name": "shuhaiblatheef.com",
+  "version": "1.0.0",
+  "description": "Website of Shuhaib Latheef – Digital Marketing Freelancer in Dubai",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "build": "node build.js",
+    "dev": "node build.js && node serve.js",
+    "start": "node serve.js"
+  }
+}

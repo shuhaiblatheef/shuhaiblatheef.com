@@ -1,3 +1,0 @@
-User-agent: *
-Allow: /
-Sitemap: https://shuhaiblatheef.com/sitemap.xml

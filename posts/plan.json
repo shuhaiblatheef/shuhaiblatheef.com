@@ -1,0 +1,366 @@
+{
+ "start": "2026-12-14",
+ "note": "One post per day. Pick the first entry whose slug has no posts/*-<slug>.json file.",
+ "posts": [
+  {
+   "day": 1,
+   "slug": "ai-marketing-dubai-2027",
+   "keyword": "AI marketing Dubai",
+   "related": [
+    "AI marketing tools",
+    "generative AI for business",
+    "AI marketing strategy UAE"
+   ],
+   "link": "/services/ai-marketing-dubai/",
+   "angle": "What AI marketing will look like for Dubai businesses in 2027"
+  },
+  {
+   "day": 2,
+   "slug": "google-ai-overviews-seo-uae",
+   "keyword": "Google AI Overviews SEO",
+   "related": [
+    "AI search",
+    "generative engine optimization",
+    "SEO Dubai"
+   ],
+   "link": "/services/seo-freelancer-dubai/",
+   "angle": "How to stay visible when Google answers with AI in the UAE"
+  },
+  {
+   "day": 3,
+   "slug": "chatgpt-for-small-business-dubai",
+   "keyword": "ChatGPT for small business Dubai",
+   "related": [
+    "AI tools for SMEs",
+    "ChatGPT marketing prompts",
+    "AI productivity UAE"
+   ],
+   "link": "/services/ai-marketing-dubai/ai-content-creation-dubai/",
+   "angle": "Practical ChatGPT uses for Dubai SMEs"
+  },
+  {
+   "day": 4,
+   "slug": "whatsapp-business-marketing-uae",
+   "keyword": "WhatsApp marketing UAE",
+   "related": [
+    "WhatsApp Business API",
+    "click-to-WhatsApp ads",
+    "WhatsApp chatbot"
+   ],
+   "link": "/services/ai-marketing-dubai/ai-chatbot-dubai/",
+   "angle": "Turning WhatsApp into a sales channel in the UAE"
+  },
+  {
+   "day": 5,
+   "slug": "dubai-shopping-festival-marketing",
+   "keyword": "Dubai Shopping Festival marketing",
+   "related": [
+    "DSF offers",
+    "seasonal campaigns Dubai",
+    "retail marketing UAE"
+   ],
+   "link": "/services/ppc-freelancer-dubai/meta-ads-dubai/",
+   "angle": "Marketing plan for DSF season"
+  },
+  {
+   "day": 6,
+   "slug": "meta-ads-ai-advantage-plus-uae",
+   "keyword": "Meta Advantage+ campaigns",
+   "related": [
+    "Meta AI ads",
+    "Facebook ads Dubai",
+    "Instagram ads UAE"
+   ],
+   "link": "/services/ppc-freelancer-dubai/meta-ads-dubai/",
+   "angle": "Using Meta's AI ad tools in the UAE"
+  },
+  {
+   "day": 7,
+   "slug": "google-ads-performance-max-dubai",
+   "keyword": "Performance Max Dubai",
+   "related": [
+    "Google Ads AI",
+    "PPC Dubai",
+    "Google Ads cost UAE"
+   ],
+   "link": "/services/ppc-freelancer-dubai/google-ads-dubai/",
+   "angle": "Performance Max for Dubai advertisers"
+  },
+  {
+   "day": 8,
+   "slug": "tiktok-marketing-uae-trends",
+   "keyword": "TikTok marketing UAE",
+   "related": [
+    "TikTok Shop UAE",
+    "short video marketing",
+    "TikTok ads Dubai"
+   ],
+   "link": "/services/social-media-marketing-dubai/tiktok-marketing-dubai/",
+   "angle": "TikTok trends UAE brands can use now"
+  },
+  {
+   "day": 9,
+   "slug": "uae-advertiser-permit-influencers",
+   "keyword": "UAE advertiser permit",
+   "related": [
+    "influencer marketing UAE",
+    "UAE Media Council",
+    "influencer licence Dubai"
+   ],
+   "link": "/services/social-media-marketing-dubai/",
+   "angle": "What businesses must know about the UAE advertiser permit"
+  },
+  {
+   "day": 10,
+   "slug": "ai-chatbot-for-business-uae",
+   "keyword": "AI chatbot for business UAE",
+   "related": [
+    "website chatbot",
+    "customer service AI",
+    "Arabic chatbot"
+   ],
+   "link": "/services/ai-marketing-dubai/ai-chatbot-dubai/",
+   "angle": "Should your UAE business use an AI chatbot?"
+  },
+  {
+   "day": 11,
+   "slug": "google-business-profile-dubai",
+   "keyword": "Google Business Profile Dubai",
+   "related": [
+    "local SEO UAE",
+    "Google Maps ranking",
+    "Google reviews"
+   ],
+   "link": "/services/seo-freelancer-dubai/local-seo-dubai/",
+   "angle": "Getting found on Google Maps in Dubai"
+  },
+  {
+   "day": 12,
+   "slug": "arabic-seo-uae",
+   "keyword": "Arabic SEO UAE",
+   "related": [
+    "bilingual website",
+    "Arabic keywords",
+    "multilingual SEO Dubai"
+   ],
+   "link": "/services/seo-freelancer-dubai/",
+   "angle": "Why Arabic content matters for UAE SEO"
+  },
+  {
+   "day": 13,
+   "slug": "ai-video-marketing-dubai",
+   "keyword": "AI video marketing Dubai",
+   "related": [
+    "AI video tools",
+    "Reels production",
+    "video ads UAE"
+   ],
+   "link": "/services/branding-content-dubai/video-production-dubai/",
+   "angle": "How AI is changing video marketing for Dubai brands"
+  },
+  {
+   "day": 14,
+   "slug": "ramadan-marketing-uae-2027",
+   "keyword": "Ramadan marketing UAE",
+   "related": [
+    "Ramadan campaigns",
+    "Eid marketing",
+    "Ramadan ads Dubai"
+   ],
+   "link": "/services/ppc-freelancer-dubai/",
+   "angle": "Planning Ramadan 2027 campaigns early"
+  },
+  {
+   "day": 15,
+   "slug": "uae-pdpl-marketing-data",
+   "keyword": "UAE data protection law marketing",
+   "related": [
+    "PDPL UAE",
+    "email marketing consent",
+    "privacy compliance Dubai"
+   ],
+   "link": "/services/ai-marketing-dubai/marketing-automation-dubai/",
+   "angle": "What the UAE PDPL means for your marketing data"
+  },
+  {
+   "day": 16,
+   "slug": "email-marketing-dubai-ai",
+   "keyword": "Email marketing Dubai",
+   "related": [
+    "AI email marketing",
+    "newsletter UAE",
+    "marketing automation"
+   ],
+   "link": "/services/ai-marketing-dubai/marketing-automation-dubai/",
+   "angle": "AI-powered email marketing for UAE businesses"
+  },
+  {
+   "day": 17,
+   "slug": "instagram-algorithm-uae-2027",
+   "keyword": "Instagram algorithm 2027",
+   "related": [
+    "Instagram Reels",
+    "Instagram SEO",
+    "Instagram marketing Dubai"
+   ],
+   "link": "/services/social-media-marketing-dubai/instagram-marketing-dubai/",
+   "angle": "What works on Instagram for UAE brands now"
+  },
+  {
+   "day": 18,
+   "slug": "website-speed-dubai-business",
+   "keyword": "Website speed Dubai",
+   "related": [
+    "Core Web Vitals",
+    "PageSpeed",
+    "technical SEO UAE"
+   ],
+   "link": "/services/seo-freelancer-dubai/technical-seo-dubai/",
+   "angle": "Why a fast website wins customers in Dubai"
+  },
+  {
+   "day": 19,
+   "slug": "shopify-ecommerce-uae",
+   "keyword": "Shopify store UAE",
+   "related": [
+    "ecommerce UAE",
+    "Tabby Tamara",
+    "online store Dubai"
+   ],
+   "link": "/services/web-designer-dubai/shopify-store-dubai/",
+   "angle": "Starting a Shopify store in the UAE"
+  },
+  {
+   "day": 20,
+   "slug": "ai-content-google-rules",
+   "keyword": "AI content SEO",
+   "related": [
+    "Google helpful content",
+    "E-E-A-T",
+    "AI writing tools"
+   ],
+   "link": "/services/seo-freelancer-dubai/seo-content-link-building-dubai/",
+   "angle": "Can AI-written content rank on Google?"
+  },
+  {
+   "day": 21,
+   "slug": "lead-generation-real-estate-dubai",
+   "keyword": "Real estate lead generation Dubai",
+   "related": [
+    "property marketing Dubai",
+    "real estate ads UAE",
+    "Bayut Property Finder"
+   ],
+   "link": "/services/ppc-freelancer-dubai/lead-generation-dubai/",
+   "angle": "Getting quality property leads in Dubai"
+  },
+  {
+   "day": 22,
+   "slug": "linkedin-marketing-uae-b2b",
+   "keyword": "LinkedIn marketing UAE",
+   "related": [
+    "B2B marketing Dubai",
+    "LinkedIn ads",
+    "personal branding"
+   ],
+   "link": "/services/social-media-marketing-dubai/social-media-management-dubai/",
+   "angle": "LinkedIn for UAE B2B companies"
+  },
+  {
+   "day": 23,
+   "slug": "ai-agents-marketing",
+   "keyword": "AI agents marketing",
+   "related": [
+    "agentic AI",
+    "marketing automation AI",
+    "AI assistants business"
+   ],
+   "link": "/services/ai-marketing-dubai/",
+   "angle": "What AI agents mean for marketing in the UAE"
+  },
+  {
+   "day": 24,
+   "slug": "landing-page-conversion-dubai",
+   "keyword": "Landing page design Dubai",
+   "related": [
+    "conversion rate optimization",
+    "landing page tips",
+    "Google Ads landing page"
+   ],
+   "link": "/services/web-designer-dubai/landing-page-design-dubai/",
+   "angle": "Landing pages that convert UAE traffic"
+  },
+  {
+   "day": 25,
+   "slug": "restaurant-marketing-dubai",
+   "keyword": "Restaurant marketing Dubai",
+   "related": [
+    "food delivery apps",
+    "restaurant Instagram",
+    "Talabat Deliveroo marketing"
+   ],
+   "link": "/services/social-media-marketing-dubai/",
+   "angle": "Filling tables in Dubai with digital marketing"
+  },
+  {
+   "day": 26,
+   "slug": "digital-marketing-cost-dubai",
+   "keyword": "Digital marketing cost Dubai",
+   "related": [
+    "SEO price UAE",
+    "social media management price",
+    "marketing budget"
+   ],
+   "link": "/services/",
+   "angle": "How much digital marketing costs in Dubai"
+  },
+  {
+   "day": 27,
+   "slug": "ai-image-generation-branding",
+   "keyword": "AI image generation for brands",
+   "related": [
+    "AI design tools",
+    "brand consistency",
+    "AI graphics"
+   ],
+   "link": "/services/branding-content-dubai/graphic-design-dubai/",
+   "angle": "Using AI images without hurting your brand"
+  },
+  {
+   "day": 28,
+   "slug": "voice-search-uae",
+   "keyword": "Voice search UAE",
+   "related": [
+    "conversational search",
+    "AI assistants search",
+    "local SEO"
+   ],
+   "link": "/services/seo-freelancer-dubai/local-seo-dubai/",
+   "angle": "Optimising for voice and AI assistants in the UAE"
+  },
+  {
+   "day": 29,
+   "slug": "marketing-analytics-ga4-uae",
+   "keyword": "GA4 for UAE businesses",
+   "related": [
+    "Google Analytics 4",
+    "conversion tracking",
+    "marketing dashboard"
+   ],
+   "link": "/services/ppc-freelancer-dubai/",
+   "angle": "Measuring what really works with GA4"
+  },
+  {
+   "day": 30,
+   "slug": "digital-marketing-trends-uae-2027",
+   "keyword": "Digital marketing trends UAE 2027",
+   "related": [
+    "AI marketing trends",
+    "marketing predictions",
+    "Dubai business growth"
+   ],
+   "link": "/services/",
+   "angle": "Top digital marketing trends for the UAE in 2027"
+  }
+ ]
+}

@@ -131,6 +131,9 @@ details p{color:var(--mut);padding:0 56px 22px 0}
 .prose ul,.prose ol{margin:0 0 22px;padding-left:22px;display:grid;gap:8px}
 .prose li::marker{color:var(--cy)}
 .prose a{color:var(--cy)}
+.prose h3{font-size:clamp(20px,2.2vw,24px);color:#fff;margin:32px 0 10px;font-weight:500}
+.prose strong{color:#fff;font-weight:600}
+.prose blockquote{margin:28px 0;padding:18px 22px;border-left:3px solid var(--cy);background:rgba(102,252,241,.06);border-radius:0 14px 14px 0;color:#eafffd}
 .meta{display:flex;gap:16px;flex-wrap:wrap;color:#8a8a8a;font-size:15px;margin-top:18px}
 .post-card .art{aspect-ratio:16/10;border-radius:16px;background:radial-gradient(circle at 50% 60%,#0f2f2d,#050b12 70%);display:grid;place-items:center;overflow:hidden;margin:-10px -10px 6px}
 .post-card .art img{width:58%;transition:transform .5s}
@@ -189,3 +192,62 @@ footer{padding:clamp(56px,7vw,96px) max(5vw,18px) 32px;border-top:1px solid var(
  .mm-col ul{margin-left:52px}
 }
 @media(max-width:900px){.links.open{max-height:calc(100vh - 72px);overflow-y:auto;overscroll-behavior:contain}}
+/* ---------- theme switch + light mode ---------- */
+.nav-r{display:flex;align-items:center;gap:12px}
+.theme-tog{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:transparent;color:#fff;display:grid;place-items:center;cursor:pointer;transition:background .25s,transform .4s cubic-bezier(.3,1.6,.5,1)}
+.theme-tog:hover{background:rgba(102,252,241,.12);transform:rotate(-20deg)}
+.theme-tog svg{width:20px;height:20px}
+.theme-tog .i-moon,html[data-theme=light] .theme-tog .i-sun{display:none}
+html[data-theme=light] .theme-tog .i-moon{display:block}
+@media(max-width:900px){.nav-r{margin-left:auto}.menu{margin-left:4px}}
+html[data-theme=light]{--bk:#f5f7f8;--wh:#0b0b0b;--g1:#fff;--g2:#eef2f3;--mut:#56616b;--line:#e0e4e8;color-scheme:light}
+html[data-theme=light] body{background:#f5f7f8;color:#0b0b0b}
+html[data-theme=light] header{background:rgba(255,255,255,.86);border-bottom-color:#e0e4e8}
+html[data-theme=light] .logo img,html[data-theme=light] footer .f-grid img{filter:invert(1) hue-rotate(180deg)}
+html[data-theme=light] .links a{color:#333}
+html[data-theme=light] .menu,html[data-theme=light] .mm-tog,html[data-theme=light] .theme-tog{color:#111}
+html[data-theme=light] .links.open{background:#fff}
+html[data-theme=light] .mega-panel{background:rgba(255,255,255,.98);border-color:#e0e4e8;box-shadow:0 30px 60px -30px rgba(0,0,0,.25)}
+html[data-theme=light] .mm-h{color:#111}
+html[data-theme=light] .mm-h small{color:#666}
+html[data-theme=light] .mm-ic{background:#eef2f3}
+html[data-theme=light] .links .mm-col ul a{color:#555}
+html[data-theme=light] .tag,html[data-theme=light] .hl,html[data-theme=light] .phero h1 .hl,html[data-theme=light] .links a:hover,html[data-theme=light] .links a[aria-current],html[data-theme=light] .has-mega:hover>a,html[data-theme=light] .links .mm-col ul a:hover,html[data-theme=light] .links .mm-all,html[data-theme=light] .mm-ic,html[data-theme=light] .card .ic,html[data-theme=light] .card .go,html[data-theme=light] .card ul li::before,html[data-theme=light] .card ul a:hover,html[data-theme=light] .card:hover .num,html[data-theme=light] .prose a,html[data-theme=light] .prose li::marker,html[data-theme=light] .post-card small,html[data-theme=light] .more,html[data-theme=light] .proj .meta small,html[data-theme=light] .news-msg,html[data-theme=light] .f-grid a:hover,html[data-theme=light] .crumbs a:hover,html[data-theme=light] .stage .b2,html[data-theme=light] .p2,html[data-theme=light] .orb small,html[data-theme=light] .float-t{color:#08857c}
+html[data-theme=light] .tag::before{background:#08857c}
+html[data-theme=light] .card:hover .ic,html[data-theme=light] .mm-col:hover .mm-ic{color:#000}
+html[data-theme=light] .btn-cy:hover{background:#0b0b0b;color:#fff}
+html[data-theme=light] .btn-ol{border-color:#0b0b0b;color:#0b0b0b}
+html[data-theme=light] .btn-ol:hover{background:#0b0b0b;color:#fff}
+html[data-theme=light] .hero-dark{background:radial-gradient(1200px 600px at 80% 40%,#cff8f4 0%,#f5f7f8 60%)}
+html[data-theme=light] .hero-title,html[data-theme=light] .manifesto{background-image:linear-gradient(100deg,#0b0b0b 0%,#0b0b0b 20%,#08857c 38%,#12bfb3 48%,#7b5cff 60%,#0b0b0b 78%,#0b0b0b 100%)}
+html[data-theme=light] .hero-h{color:#2b2f33}
+html[data-theme=light] .hero-foot{color:#666}
+html[data-theme=light] .hero-foot .scroll{color:#111}
+html[data-theme=light] .hero-foot .scroll span{border-color:#111}
+html[data-theme=light] .side-l{color:#8a9097}
+html[data-theme=light] .float-t{text-shadow:none}
+html[data-theme=light] .p1{border:1px solid #e0e4e8}
+html[data-theme=light] .p2,html[data-theme=light] .stage .b2{background:#fff;border-color:#e0e4e8}
+html[data-theme=light] .chips a,html[data-theme=light] .chips span,html[data-theme=light] .chiprow a,html[data-theme=light] .chiprow span{color:#333}
+html[data-theme=light] .card:hover .chips a,html[data-theme=light] .card:hover .chips span{color:#0b0b0b}
+html[data-theme=light] .card{box-shadow:0 1px 3px rgba(0,0,0,.05)}
+html[data-theme=light] a.card{color:#0b0b0b}
+html[data-theme=light] .card ul a{color:#444}
+html[data-theme=light] .card .wm{opacity:.08}
+html[data-theme=light] .q{border-color:#c9ced3}
+html[data-theme=light] .q .av{border-color:#bbb}
+html[data-theme=light] summary::after{border-color:#c4c9ce}
+html[data-theme=light] .news input{color:#111;border-color:#d5dadf}
+html[data-theme=light] .legal{color:#666}
+html[data-theme=light] .tools-track div{box-shadow:inset 0 0 0 1px #e0e4e8}
+html[data-theme=light] .phero{background:radial-gradient(900px 500px at 78% 45%,#cff8f4 0%,#f5f7f8 62%)}
+html[data-theme=light] .phero .lead{color:#3d454c}
+html[data-theme=light] .prose{color:#2b2f33}
+html[data-theme=light] .prose h2,html[data-theme=light] .prose h3,html[data-theme=light] .prose strong{color:#0b0b0b}
+html[data-theme=light] .prose blockquote{color:#0b3b38;background:rgba(18,191,179,.08)}
+html[data-theme=light] .post-card .art{background:radial-gradient(circle at 50% 60%,#cff8f4,#e6ecee 70%)}
+html[data-theme=light] .orbit-l{stroke:rgba(8,133,124,.22)}
+html[data-theme=light] a[style*="--cy"]{color:#08857c!important}
+html[data-theme=light] .crumbs{color:#6b747c}
+html[data-theme=light] .crumbs a{color:#56616b}
+html[data-theme=light] .crumbs li+li::before{color:#b5bcc2}

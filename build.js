@@ -5,30 +5,33 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { SERVICES, BLOG } from './content.js';
+import { SERVICES, BLOG as BASE_BLOG } from './content.js';
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const SRC = path.join(ROOT, 'src');
 const OUT = process.env.OUT_DIR ? path.resolve(process.env.OUT_DIR) : path.join(ROOT, 'dist');
 const DOMAIN = 'https://shuhaiblatheef.com';
-const WA = 'https://wa.link/byz2fn';
 
-// ---------- blog posts from posts/*.json (see posts/GUIDE.md) ----------
+// ---------- blog posts: content.js + one JSON file per post in posts/ ----------
 const POSTS_DIR = path.join(ROOT, 'posts');
-if (fs.existsSync(POSTS_DIR)) {
-  const need = ['slug', 'title', 'h1', 'desc', 'date', 'robot', 'tag', 'excerpt', 'body'];
-  for (const f of fs.readdirSync(POSTS_DIR).filter(f => /^\d{4}-\d{2}-\d{2}-.+\.json$/.test(f)).sort()) {
-    let post;
-    try { post = JSON.parse(fs.readFileSync(path.join(POSTS_DIR, f), 'utf8')); } catch (e) { throw new Error(`posts/${f}: invalid JSON – ${e.message}`); }
-    for (const k of need) if (!post[k]) throw new Error(`posts/${f}: missing "${k}"`);
-    if (f !== `${post.date}-${post.slug}.json`) throw new Error(`posts/${f}: file name must be <date>-<slug>.json`);
-    if (!fs.existsSync(path.join(ROOT, 'src', 'img', `${post.robot}.webp`))) throw new Error(`posts/${f}: unknown robot "${post.robot}"`);
-    if (BLOG.some(b => b.slug === post.slug)) throw new Error(`posts/${f}: slug "${post.slug}" already used`);
-    BLOG.push(post);
-  }
-}
-BLOG.sort((a, b) => b.date.localeCompare(a.date)); // newest first
+const ROBOTS = ['robot-wave', 'robot-cool', 'robot-heart', 'robot-swirl'];
+const extraPosts = fs.existsSync(POSTS_DIR) ? fs.readdirSync(POSTS_DIR).filter(f => /^\d{4}-\d{2}-\d{2}-.+\.json$/.test(f)).sort().map(f => {
+  const b = JSON.parse(fs.readFileSync(path.join(POSTS_DIR, f), 'utf8'));
+  for (const k of ['slug', 'title', 'h1', 'desc', 'date', 'tag', 'excerpt', 'body']) if (!b[k]) throw new Error(`posts/${f}: missing "${k}"`);
+  if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(b.slug)) throw new Error(`posts/${f}: slug must be lowercase-words-with-dashes`);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(b.date)) throw new Error(`posts/${f}: date must be YYYY-MM-DD`);
+  if (b.title.length > 60) throw new Error(`posts/${f}: title is ${b.title.length} chars (max 60)`);
+  if (b.desc.length < 70 || b.desc.length > 160) throw new Error(`posts/${f}: description is ${b.desc.length} chars (70-160)`);
+  b.robot = b.robot || ROBOTS[Math.abs([...b.slug].reduce((h, c) => h * 31 + c.charCodeAt(0) | 0, 0)) % ROBOTS.length];
+  return b;
+}) : [];
+const BLOG = [...BASE_BLOG, ...extraPosts].sort((a, b) => b.date.localeCompare(a.date) || a.slug.localeCompare(b.slug));
+{ const seen = new Set(); for (const b of BLOG) { if (seen.has(b.slug)) throw new Error(`Duplicate blog slug: ${b.slug}`); seen.add(b.slug); } }
+const LATEST = BLOG.slice(0, 3);
 const fmtDate = d => new Date(d + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+// Escaped text with **bold** and [link](url) support for blog paragraphs and list items
+const md = s => E(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/(^|[^*])\*([^*\n]+?)\*(?!\*)/g, '$1<em>$2</em>').replace(/\[([^\]]+)\]\(((?:\/|https:\/\/)[^)\s]*)\)/g, (m, t, u) => u.startsWith('/') ? `<a href="${u}">${t}</a>` : `<a href="${u}" target="_blank" rel="noopener">${t}</a>`);
+const WA = 'https://wa.link/byz2fn';
 
 // HTML-escape text (same rules as Python's html.escape)
 const E = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#x27;');
@@ -84,7 +87,7 @@ function header(p, active) {
    ${a('index.html#faq', 'FAQ', 'faq')}
    ${a('index.html#contact', 'Contact', 'contact')}
   </ul>
-  <a class="btn btn-cy nav-cta" href="${WA}" target="_blank" rel="noopener">Let's talk</a>
+  <div class="nav-r"><button class="theme-tog" type="button" aria-label="Switch between light and dark mode" title="Light / dark mode"><svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg></button><a class="btn btn-cy nav-cta" href="${WA}" target="_blank" rel="noopener">Let's talk</a></div>
   <button class="menu" id="menu" aria-label="Open menu" aria-expanded="false" aria-controls="links"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7h18M3 12h18M3 17h18"/></svg></button>
  </nav>
 </header>`;
@@ -92,7 +95,7 @@ function header(p, active) {
 
 function footer(p) {
   const svc = SERVICES.map(s => `<li><a href="${p}${svcUrl(s)}index.html">${E(s.name)}</a></li>`).join('');
-  const posts = BLOG.slice(0, 5).map(b => `<li><a href="${p}blog/${b.slug}/index.html">${E(b.h1)}</a></li>`).join('');
+  const posts = LATEST.map(b => `<li><a href="${p}blog/${b.slug}/index.html">${E(b.h1)}</a></li>`).join('');
   return `<section class="band cta" id="contact" aria-labelledby="c-h">
  <div class="wrap">
   <h2 id="c-h">Ready to grow<br>your brand?</h2>
@@ -122,6 +125,7 @@ function head(p, title, desc, pth, schema, img = 'img/robot-wave.webp') {
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script>(function(){var d=document.documentElement;try{var t=localStorage.getItem("theme");if(t)d.setAttribute("data-theme",t)}catch(e){}document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest(".theme-tog");if(!b)return;var n=d.getAttribute("data-theme")==="light"?"dark":"light";d.setAttribute("data-theme",n);try{localStorage.setItem("theme",n)}catch(e){}b.setAttribute("aria-pressed",n==="light")})})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${E(title)}</title>
 <meta name="description" content="${E(desc)}">
@@ -134,6 +138,7 @@ function head(p, title, desc, pth, schema, img = 'img/robot-wave.webp') {
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap"></noscript>
 <link rel="stylesheet" href="${p}assets/site.css">
+<link rel="alternate" type="application/rss+xml" title="Shuhaib Latheef Blog" href="${DOMAIN}/blog/feed.xml">
 <script type="application/ld+json">${pyJson(schema).split('</').join('<\\/')}</script>
 </head>
 <body>`;
@@ -201,7 +206,6 @@ fs.rmSync(OUT, { recursive: true, force: true });
 fs.cpSync(SRC, OUT, { recursive: true });
 
 const pages = ['', 'services/', 'blog/'];
-const lastmod = {};
 
 // ---------- main service pages ----------
 for (const s of SERVICES) {
@@ -272,32 +276,29 @@ for (const s of SERVICES) {
 for (const b of BLOG) {
   const pth = `blog/${b.slug}/`; const p = rel(2);
   const bc = [['Home', 'index.html'], ['Blog', 'blog/index.html'], [b.h1, null]];
-  // Inline text: escaped, then [text](url) links and **bold**. Links starting with "/" are internal.
-  const T = s => E(s)
-    .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (m, t, u) => u.startsWith('/')
-      ? `<a href="${p}${u.slice(1).replace(/^$|\/$/, '$&index.html')}">${t}</a>`
-      : `<a href="${u}" target="_blank" rel="noopener">${t}</a>`)
-    .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
   const parts = [];
   for (const [kind, val] of b.body) {
-    if (kind === 'p') parts.push(`<p>${T(val)}</p>`);
+    if (kind === 'p') parts.push(`<p>${md(val)}</p>`);
     else if (kind === 'h2') parts.push(`<h2>${E(val)}</h2>`);
     else if (kind === 'h3') parts.push(`<h3>${E(val)}</h3>`);
-    else if (kind === 'ul') parts.push('<ul>' + val.map(x => `<li>${T(x)}</li>`).join('') + '</ul>');
-    else if (kind === 'ol') parts.push('<ol>' + val.map(x => `<li>${T(x)}</li>`).join('') + '</ol>');
-    else throw new Error(`blog/${b.slug}: unknown block "${kind}"`);
+    else if (kind === 'ul') parts.push('<ul>' + val.map(x => `<li>${md(x)}</li>`).join('') + '</ul>');
+    else if (kind === 'ol') parts.push('<ol>' + val.map(x => `<li>${md(x)}</li>`).join('') + '</ol>');
+    else if (kind === 'quote') parts.push(`<blockquote>${md(val)}</blockquote>`);
+    else throw new Error(`blog/${b.slug}: unknown block type "${kind}"`);
   }
-  if (b.sources && b.sources.length) parts.push('<h2>Sources</h2><ul>' + b.sources.map(([t, u]) => `<li><a href="${E(u)}" target="_blank" rel="noopener">${E(t)}</a></li>`).join('') + '</ul>');
   parts.push(`<p><a class="btn btn-cy" href="${WA}" target="_blank" rel="noopener" style="color:#000;text-decoration:none">Chat on WhatsApp ${UPARROW}</a></p>`);
-  const others = BLOG.filter(o => o !== b).slice(0, 4).map(o => `<a class="card post-card reveal" href="${p}blog/${o.slug}/index.html"><div class="art"><img src="${p}img/${o.robot}.webp" alt=""></div><small>${E(o.tag)}</small><h3>${E(o.h1)}</h3><span class="go">Read ${ARROW}</span></a>`).join('');
-  const schema = { '@context': 'https://schema.org', '@graph': [crumbsSchema(bc), { '@type': 'BlogPosting', headline: b.h1, description: b.desc, datePublished: b.date, dateModified: b.date, author: PERSON, publisher: BIZ, mainEntityOfPage: `${DOMAIN}/${pth}`, image: `${DOMAIN}/img/${b.robot}.webp`, ...(b.keyword ? { keywords: [b.keyword, ...(b.related || [])].join(', ') } : {}) }, ...(b.faqs && b.faqs.length ? [faqSchema(b.faqs)] : [])] };
+  const others = BLOG.filter(o => o !== b).slice(0, 2).map(o => `<a class="card post-card reveal" href="${p}blog/${o.slug}/index.html"><div class="art"><img src="${p}img/${o.robot}.webp" alt=""></div><small>${E(o.tag)}</small><h3>${E(o.h1)}</h3><span class="go">Read ${ARROW}</span></a>`).join('');
+  const graph = [crumbsSchema(bc), { '@type': 'BlogPosting', headline: b.h1, description: b.desc, datePublished: b.date, dateModified: b.updated || b.date, author: PERSON, publisher: BIZ, mainEntityOfPage: `${DOMAIN}/${pth}`, image: `${DOMAIN}/img/${b.robot}.webp` }];
+  if (b.keywords) graph[1].keywords = b.keywords.join(', ');
+  if (b.faqs && b.faqs.length) graph.push(faqSchema(b.faqs));
+  const schema = { '@context': 'https://schema.org', '@graph': graph };
   const body = head(p, b.title, b.desc, pth, schema, `img/${b.robot}.webp`) + header(p, 'blog') + '<main>' +
     `<section class="phero"><div class="wrap phero-grid"><div>${crumbsHtml(p, bc)}<span class="tag">${E(b.tag)}</span><h1 style="font-size:clamp(34px,4.6vw,60px)">${E(b.h1)}</h1><p class="lead">${E(b.excerpt)}</p><div class="meta"><span>By Shuhaib Latheef</span><span>Digital Marketing Freelancer, Dubai</span><time datetime="${b.date}">${fmtDate(b.date)}</time></div></div>${stage(p, b.robot, b.tag, 'Dubai, UAE')}</div></section>` +
     `<article class="band"><div class="prose">${parts.join('')}</div></article>` +
     (b.faqs && b.faqs.length ? faqHtml(b.faqs, 'Frequently asked questions') : '') +
     `<section class="band" style="padding-top:0"><div class="wrap"><div class="head"><div><span class="tag">Keep reading</span><h2>More articles</h2></div></div><div class="grid2">${others}</div></div></section>` +
     '</main>' + footer(p) + '</body></html>';
-  write(pth + 'index.html', body); pages.push(pth); lastmod[pth] = b.date;
+  write(pth + 'index.html', body); pages.push(pth);
 }
 
 // ---------- About page (same URL as old WordPress /about/) ----------
@@ -362,9 +363,13 @@ write('404.html', `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><m
 // ---------- sitemap & robots ----------
 pages.push('about/');
 const prio = u => u === '' ? '1.0' : (u.split('/').length - 1) <= 2 ? '0.8' : '0.6';
-const urls = pages.map(u => `<url><loc>${DOMAIN}/${u}</loc><lastmod>${lastmod[u] || '2026-11-28'}</lastmod><priority>${prio(u)}</priority></url>`).join('');
+const lastmod = u => { const m = u.match(/^blog\/([^/]+)\/$/); const post = m && BLOG.find(b => b.slug === m[1]); if (post) return post.updated || post.date; if (u === 'blog/' || u === '') return [BLOG[0].date, '2026-11-28'].sort().pop(); return '2026-11-28'; };
+const urls = pages.map(u => `<url><loc>${DOMAIN}/${u}</loc><lastmod>${lastmod(u)}</lastmod><priority>${prio(u)}</priority></url>`).join('');
 write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls}</urlset>\n`);
 write('robots.txt', `User-agent: *\nAllow: /\nSitemap: ${DOMAIN}/sitemap.xml\n`);
+const X = s => E(s);
+write('blog/feed.xml', `<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>Shuhaib Latheef – Digital Marketing Blog</title><link>${DOMAIN}/blog/</link><description>Digital marketing and AI tips for businesses in Dubai and the UAE.</description><language>en</language>` +
+  BLOG.slice(0, 30).map(b => `<item><title>${X(b.h1)}</title><link>${DOMAIN}/blog/${b.slug}/</link><guid>${DOMAIN}/blog/${b.slug}/</guid><pubDate>${new Date(b.date + 'T06:00:00Z').toUTCString()}</pubDate><description>${X(b.desc)}</description></item>`).join('') + '</channel></rss>\n');
 
 // ---------- chatbot knowledge base from all site content ----------
 const homeHtml = fs.readFileSync(path.join(OUT, 'index.html'), 'utf8');

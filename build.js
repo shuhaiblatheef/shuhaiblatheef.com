@@ -112,11 +112,12 @@ function footer(p) {
    <div><h2>Blog</h2><ul>${posts}<li><a href="${p}blog/index.html">All articles</a></li></ul></div>
    <div><h2>Connect</h2><ul><li><a href="${WA}">WhatsApp</a></li><li><a href="https://www.instagram.com/shuhaib_latheef/">Instagram</a></li><li><a href="https://www.linkedin.com/in/shuhaib-latheef/">LinkedIn</a></li><li><a href="https://www.facebook.com/shuhaiblatheef007">Facebook</a></li><li><a href="mailto:shuhaiblatheef007@gmail.com">shuhaiblatheef007@gmail.com</a></li><li><a href="tel:+971507322034">+971 50 732 2034</a></li></ul></div>
   </div>
-  <div class="legal"><span>© 2026 Shuhaib Latheef · Digital Marketing Freelancer in Dubai, UAE</span><span>shuhaiblatheef.com</span></div>
+  <div class="legal"><span>© 2026 Shuhaib Latheef · Digital Marketing Freelancer in Dubai, UAE</span><span class="legal-links"><a href="${p}privacy/index.html">Privacy &amp; cookies</a><a href="#" data-cookie-settings>Cookie settings</a></span></div>
  </div>
 </footer>
 <a class="wa-float" href="${WA}" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">${WA_SVG}</a>
 <script src="${p}assets/site.js"></script>
+<script src="${p}assets/consent.js" defer></script>
 <script src="${p}assets/tidio.js" defer></script>
 <script src="${p}assets/stars.js" defer></script>`;
 }
@@ -324,6 +325,41 @@ for (const b of BLOG) {
 <section class="band" style="padding-top:0"><div class="wrap"><div class="head"><div><span class="tag">Services</span><h2>How I can help your business</h2></div><a class="btn btn-ol" href="${p}services/index.html">All services</a></div><div class="grid3">${svcLinks}</div></div></section>` +
     '</main>' + footer(p) + '</body></html>';
   write('about/index.html', body);
+}
+
+
+// ---------- Privacy & cookie policy ----------
+{
+  const p = rel(1);
+  const pc = [['Home', 'index.html'], ['Privacy & cookies', null]];
+  const schema = { '@context': 'https://schema.org', '@graph': [crumbsSchema(pc), { '@type': 'WebPage', name: 'Privacy & Cookie Policy', url: `${DOMAIN}/privacy/` }] };
+  const body = head(p, 'Privacy & Cookie Policy | Shuhaib Latheef', 'How shuhaiblatheef.com uses cookies and personal data: live chat, WhatsApp, email and your choices. Plain-English privacy and cookie policy.', 'privacy/', schema) + header(p, '') + '<main>' +
+    `<section class="phero"><div class="wrap"><div>${crumbsHtml(p, pc)}<span class="tag">Privacy</span><h1>Privacy &amp; <span class="hl">cookie policy</span></h1><p class="lead">Last updated: 16 December 2026. Plain English, no surprises.</p></div></div></section>` +
+    `<article class="band"><div class="prose">
+<h2 style="margin-top:0">Who I am</h2>
+<p>This website is run by Shuhaib Latheef, a digital marketing freelancer based in Dubai, UAE. If you have any question about your data, email <a href="mailto:shuhaiblatheef007@gmail.com">shuhaiblatheef007@gmail.com</a> or message me on <a href="${WA}">WhatsApp</a>.</p>
+<h2>What this website collects</h2>
+<ul>
+<li><strong>Nothing by default.</strong> There are no contact forms that store your details on this site, and no advertising or analytics trackers.</li>
+<li><strong>Live chat (optional).</strong> If you allow live chat, the Tidio chat widget loads and sets its own cookies so your conversation can continue between pages. Messages you send in the chat are handled by Tidio and by me to reply to you.</li>
+<li><strong>WhatsApp, email and phone.</strong> If you contact me on WhatsApp, by email or by phone, I receive the details you choose to share and use them only to reply and to work with you.</li>
+<li><strong>Hosting.</strong> The site is hosted on GitHub Pages, which may keep basic technical logs (such as IP address) for security. Fonts are loaded from Google Fonts.</li>
+</ul>
+<h2>Cookies and browser storage</h2>
+<ul>
+<li><strong>Essential (always on):</strong> your cookie choice, light/dark mode and your best score in the mini-game are saved in your own browser (local storage). They are not sent to me.</li>
+<li><strong>Live chat (your choice):</strong> Tidio cookies, only after you click “Accept all” or switch live chat on.</li>
+</ul>
+<p>You can change your choice at any time: <a href="#" data-cookie-settings>open cookie settings</a>. You can also clear cookies and site data in your browser settings.</p>
+<h2>How I use your information</h2>
+<p>Only to answer your questions, prepare proposals and deliver work you ask for. I never sell your data, and I only share it with services needed to do that (for example WhatsApp, email or Tidio).</p>
+<h2>Your rights</h2>
+<p>You can ask me to see, correct or delete the personal information I hold about you. Email me and I will reply as soon as possible.</p>
+<h2>Changes</h2>
+<p>If this policy changes, the date at the top of this page will be updated.</p>
+</div></article>` +
+    '</main>' + footer(p) + '</body></html>';
+  write('privacy/index.html', body); pages.push('privacy/');
 }
 
 // ---------- redirects for old WordPress URLs (GitHub Pages has no server 301s) ----------

@@ -61,5 +61,9 @@
     s.async = true;
     document.body.appendChild(s);
   }
-  evs.forEach(function (e) { addEventListener(e, loadTidio, { passive: true }); });
+  // Only load live chat if the visitor allowed it in the cookie popup (assets/consent.js).
+  function chatAllowed() { var c = window.shbConsentState; return !!(c && c.chat); }
+  function arm() { if (chatAllowed() && !loaded) evs.forEach(function (e) { addEventListener(e, loadTidio, { passive: true }); }); }
+  document.addEventListener('shb:consent', function () { if (chatAllowed()) loadTidio(); });
+  arm();
 })();

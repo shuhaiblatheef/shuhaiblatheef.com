@@ -456,6 +456,7 @@ html.has-sky:not([data-theme=light]) body{background:transparent}
 html.has-sky:not([data-theme=light]) .hero-dark{background:radial-gradient(1200px 600px at 80% 40%,rgba(15,47,45,.8) 0%,rgba(0,0,0,0) 60%)}
 html.has-sky:not([data-theme=light]) .phero{background:radial-gradient(900px 500px at 78% 45%,rgba(15,47,45,.8) 0%,rgba(0,0,0,0) 62%)}
 html[data-theme=light] .sky{display:none}
+.legal-links{display:flex;gap:18px;flex-wrap:wrap}.legal-links a{color:inherit;text-decoration:none}.legal-links a:hover{color:var(--cy)}
 </style>
 </head>
 <body>
@@ -615,7 +616,7 @@ html[data-theme=light] .sky{display:none}
    <div><h2>Services</h2><ul><li><a href="services/seo-freelancer-dubai/">SEO</a></li><li><a href="services/social-media-marketing-dubai/">Social Media Marketing</a></li><li><a href="services/ppc-freelancer-dubai/">Google &amp; Meta Ads</a></li><li><a href="services/web-designer-dubai/">Web Design</a></li><li><a href="services/ai-marketing-dubai/">AI Marketing</a></li><li><a href="services/branding-content-dubai/">Branding &amp; Content</a></li></ul></div>
    <div><h2>Connect</h2><ul><li><a href="https://www.linkedin.com/in/shuhaib-latheef/">LinkedIn</a></li><li><a href="https://www.instagram.com/shuhaib_latheef/">Instagram</a></li><li><a href="https://www.facebook.com/shuhaiblatheef007">Facebook</a></li><li><a href="https://wa.link/byz2fn">WhatsApp</a></li><li><a href="mailto:shuhaiblatheef007@gmail.com">shuhaiblatheef007@gmail.com</a></li><li><a href="tel:+971507322034">+971 50 732 2034</a></li></ul></div>
   </div>
-  <div class="legal"><span>© 2026 Shuhaib Latheef. All rights reserved.</span><span>shuhaiblatheef.com</span></div>
+  <div class="legal"><span>© 2026 Shuhaib Latheef. All rights reserved.</span><span class="legal-links"><a href="privacy/">Privacy &amp; cookies</a><a href="#" data-cookie-settings>Cookie settings</a></span></div>
  </div>
 </footer>
 
@@ -626,6 +627,7 @@ var decide=ok=>{if(navigator.connection&&navigator.connection.saveData)ok=false;
 requestAnimationFrame(()=>setTimeout(()=>{if(navigator.gpu&&navigator.gpu.requestAdapter){navigator.gpu.requestAdapter().then(a=>{const info=a&&(a.info||{});decide(!!a&&!a.isFallbackAdapter&&!info.isFallbackAdapter&&!/swiftshader|llvmpipe|software/i.test((info.vendor||'')+' '+(info.architecture||'')+' '+(info.description||'')))}).catch(()=>decide(false))}else decide(glCheck())},0));
 </script>
 <script src="assets/home.js" defer></script>
+<script src="assets/consent.js" defer></script>
 <script src="assets/tidio.js" defer></script>
 <script src="assets/stars.js" defer></script>
 <script type="module">

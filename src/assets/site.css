@@ -260,3 +260,4 @@ html.has-sky:not([data-theme=light]) body{background:transparent}
 html.has-sky:not([data-theme=light]) .hero-dark{background:radial-gradient(1200px 600px at 80% 40%,rgba(15,47,45,.8) 0%,rgba(0,0,0,0) 60%)}
 html.has-sky:not([data-theme=light]) .phero{background:radial-gradient(900px 500px at 78% 45%,rgba(15,47,45,.8) 0%,rgba(0,0,0,0) 62%)}
 html[data-theme=light] .sky{display:none}
+.legal-links{display:flex;gap:18px;flex-wrap:wrap}.legal-links a{color:inherit;text-decoration:none}.legal-links a:hover{color:var(--cy)}

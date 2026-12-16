@@ -447,6 +447,15 @@ html[data-theme=light] a[style*="--cy"]{color:#08857c!important}
 html[data-theme=light] .crumbs{color:#6b747c}
 html[data-theme=light] .crumbs a{color:#56616b}
 html[data-theme=light] .crumbs li+li::before{color:#b5bcc2}
+
+/* ---------- night sky background (dark mode) ---------- */
+html:not([data-theme=light]){background:#02030a}
+.sky{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;opacity:0;transition:opacity 1.2s ease}
+html.has-sky:not([data-theme=light]) .sky{opacity:1}
+html.has-sky:not([data-theme=light]) body{background:transparent}
+html.has-sky:not([data-theme=light]) .hero-dark{background:radial-gradient(1200px 600px at 80% 40%,rgba(15,47,45,.8) 0%,rgba(0,0,0,0) 60%)}
+html.has-sky:not([data-theme=light]) .phero{background:radial-gradient(900px 500px at 78% 45%,rgba(15,47,45,.8) 0%,rgba(0,0,0,0) 62%)}
+html[data-theme=light] .sky{display:none}
 </style>
 </head>
 <body>
@@ -618,6 +627,7 @@ requestAnimationFrame(()=>setTimeout(()=>{if(navigator.gpu&&navigator.gpu.reques
 </script>
 <script src="assets/home.js" defer></script>
 <script src="assets/tidio.js" defer></script>
+<script src="assets/stars.js" defer></script>
 <script type="module">
 // 3D loads after the visitor first interacts (keeps first load light); robots load when scrolled into view.
 let woke=false;const wakers=[];

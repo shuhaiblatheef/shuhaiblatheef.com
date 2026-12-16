@@ -117,7 +117,8 @@ function footer(p) {
 </footer>
 <a class="wa-float" href="${WA}" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">${WA_SVG}</a>
 <script src="${p}assets/site.js"></script>
-<script src="${p}assets/tidio.js" defer></script>`;
+<script src="${p}assets/tidio.js" defer></script>
+<script src="${p}assets/stars.js" defer></script>`;
 }
 
 function head(p, title, desc, pth, schema, img = 'img/robot-wave.webp') {

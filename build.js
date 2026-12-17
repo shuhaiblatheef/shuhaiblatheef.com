@@ -22,12 +22,21 @@ const extraPosts = fs.existsSync(POSTS_DIR) ? fs.readdirSync(POSTS_DIR).filter(f
   if (!/^\d{4}-\d{2}-\d{2}$/.test(b.date)) throw new Error(`posts/${f}: date must be YYYY-MM-DD`);
   if (b.title.length > 60) throw new Error(`posts/${f}: title is ${b.title.length} chars (max 60)`);
   if (b.desc.length < 70 || b.desc.length > 160) throw new Error(`posts/${f}: description is ${b.desc.length} chars (70-160)`);
+  // images: cover is mandatory for posts from 2026-12-17; every image needs real alt text and must exist in src/
+  const imgOk = (im, where) => {
+    if (!im || !im.src || !im.alt) throw new Error(`posts/${f}: ${where} needs "src" and "alt"`);
+    if (im.alt.trim().length < 15) throw new Error(`posts/${f}: ${where} alt text is too short (describe the image, 15+ chars)`);
+    if (!fs.existsSync(path.join(SRC, im.src))) throw new Error(`posts/${f}: ${where} file not found: src/${im.src}`);
+  };
+  if (b.cover) imgOk(b.cover, 'cover'); else if (b.date >= '2026-12-17') throw new Error(`posts/${f}: missing "cover" image (mandatory)`);
+  for (const [kind, val] of b.body) if (kind === 'img') imgOk(val, 'body image');
   b.robot = b.robot || ROBOTS[Math.abs([...b.slug].reduce((h, c) => h * 31 + c.charCodeAt(0) | 0, 0)) % ROBOTS.length];
   return b;
 }) : [];
 const BLOG = [...BASE_BLOG, ...extraPosts].sort((a, b) => b.date.localeCompare(a.date) || a.slug.localeCompare(b.slug));
 { const seen = new Set(); for (const b of BLOG) { if (seen.has(b.slug)) throw new Error(`Duplicate blog slug: ${b.slug}`); seen.add(b.slug); } }
 const LATEST = BLOG.slice(0, 3);
+const cardArt = (p, b) => b.cover ? `<div class="art cover"><img src="${p}${b.cover.src}" alt="${E(b.cover.alt)}" loading="lazy" decoding="async" width="${b.cover.w || 1600}" height="${b.cover.h || 900}"></div>` : `<div class="art"><img src="${p}img/${b.robot}.webp" alt=""></div>`;
 const fmtDate = d => new Date(d + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
 // Escaped text with **bold** and [link](url) support for blog paragraphs and list items
 const md = s => E(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/(^|[^*])\*([^*\n]+?)\*(?!\*)/g, '$1<em>$2</em>').replace(/\[([^\]]+)\]\(((?:\/|https:\/\/)[^)\s]*)\)/g, (m, t, u) => u.startsWith('/') ? `<a href="${u}">${t}</a>` : `<a href="${u}" target="_blank" rel="noopener">${t}</a>`);
@@ -266,7 +275,7 @@ for (const s of SERVICES) {
 {
   const p = rel(1);
   const bc = [['Home', 'index.html'], ['Blog', null]];
-  const posts = BLOG.map((b, i) => `<a class="card post-card reveal" style="--i:${i}" href="${p}blog/${b.slug}/index.html"><div class="art"><img src="${p}img/${b.robot}.webp" alt=""></div><small>${E(b.tag)}</small><h3>${E(b.h1)}</h3><p>${E(b.excerpt)}</p><span class="go">Read article ${ARROW}</span></a>`).join('');
+  const posts = BLOG.map((b, i) => `<a class="card post-card reveal" style="--i:${i}" href="${p}blog/${b.slug}/index.html">${cardArt(p, b)}<small>${E(b.tag)}</small><h3>${E(b.h1)}</h3><p>${E(b.excerpt)}</p><span class="go">Read article ${ARROW}</span></a>`).join('');
   const schema = { '@context': 'https://schema.org', '@graph': [crumbsSchema(bc), { '@type': 'Blog', name: 'Shuhaib Latheef Blog', url: `${DOMAIN}/blog/`, blogPost: BLOG.map(b => ({ '@type': 'BlogPosting', headline: b.h1, url: `${DOMAIN}/blog/${b.slug}/`, datePublished: b.date })) }] };
   const body = head(p, 'Digital Marketing Blog Dubai | SEO, Social Media & Ads Tips', 'Practical digital marketing tips for Dubai businesses: SEO, Instagram, Google Ads, web design and AI marketing from freelancer Shuhaib Latheef.', 'blog/', schema) + header(p, 'blog') + '<main>' +
     hero(p, crumbsHtml(p, bc), 'Blog', 'Marketing tips for businesses <span class="hl">in Dubai</span>', 'Practical, no-fluff guides on SEO, social media, ads and websites — written for UAE businesses.', 'robot-cool', 'New articles').split('href="#included"').join('href="#posts"').split("What's included").join('Read articles') +
@@ -285,18 +294,19 @@ for (const b of BLOG) {
     else if (kind === 'h3') parts.push(`<h3>${E(val)}</h3>`);
     else if (kind === 'ul') parts.push('<ul>' + val.map(x => `<li>${md(x)}</li>`).join('') + '</ul>');
     else if (kind === 'ol') parts.push('<ol>' + val.map(x => `<li>${md(x)}</li>`).join('') + '</ol>');
+    else if (kind === 'img') parts.push(`<figure class="post-fig"><img src="${p}${val.src}" alt="${E(val.alt)}" loading="lazy" decoding="async" width="${val.w || 1600}" height="${val.h || 900}">${val.caption ? `<figcaption>${md(val.caption)}</figcaption>` : ''}</figure>`);
     else if (kind === 'quote') parts.push(`<blockquote>${md(val)}</blockquote>`);
     else throw new Error(`blog/${b.slug}: unknown block type "${kind}"`);
   }
   parts.push(`<p><a class="btn btn-cy" href="${WA}" target="_blank" rel="noopener" style="color:#000;text-decoration:none">Chat on WhatsApp ${UPARROW}</a></p>`);
-  const others = BLOG.filter(o => o !== b).slice(0, 2).map(o => `<a class="card post-card reveal" href="${p}blog/${o.slug}/index.html"><div class="art"><img src="${p}img/${o.robot}.webp" alt=""></div><small>${E(o.tag)}</small><h3>${E(o.h1)}</h3><span class="go">Read ${ARROW}</span></a>`).join('');
-  const graph = [crumbsSchema(bc), { '@type': 'BlogPosting', headline: b.h1, description: b.desc, datePublished: b.date, dateModified: b.updated || b.date, author: PERSON, publisher: BIZ, mainEntityOfPage: `${DOMAIN}/${pth}`, image: `${DOMAIN}/img/${b.robot}.webp` }];
+  const others = BLOG.filter(o => o !== b).slice(0, 2).map(o => `<a class="card post-card reveal" href="${p}blog/${o.slug}/index.html">${cardArt(p, o)}<small>${E(o.tag)}</small><h3>${E(o.h1)}</h3><span class="go">Read ${ARROW}</span></a>`).join('');
+  const graph = [crumbsSchema(bc), { '@type': 'BlogPosting', headline: b.h1, description: b.desc, datePublished: b.date, dateModified: b.updated || b.date, author: PERSON, publisher: BIZ, mainEntityOfPage: `${DOMAIN}/${pth}`, image: b.cover ? { '@type': 'ImageObject', url: `${DOMAIN}/${b.cover.src}`, caption: b.cover.alt } : `${DOMAIN}/img/${b.robot}.webp` }];
   if (b.keywords) graph[1].keywords = b.keywords.join(', ');
   if (b.faqs && b.faqs.length) graph.push(faqSchema(b.faqs));
   const schema = { '@context': 'https://schema.org', '@graph': graph };
-  const body = head(p, b.title, b.desc, pth, schema, `img/${b.robot}.webp`) + header(p, 'blog') + '<main>' +
+  const body = head(p, b.title, b.desc, pth, schema, b.cover ? b.cover.src : `img/${b.robot}.webp`) + header(p, 'blog') + '<main>' +
     `<section class="phero"><div class="wrap phero-grid"><div>${crumbsHtml(p, bc)}<span class="tag">${E(b.tag)}</span><h1 style="font-size:clamp(34px,4.6vw,60px)">${E(b.h1)}</h1><p class="lead">${E(b.excerpt)}</p><div class="meta"><span>By Shuhaib Latheef</span><span>Digital Marketing Freelancer, Dubai</span><time datetime="${b.date}">${fmtDate(b.date)}</time></div></div>${stage(p, b.robot, b.tag, 'Dubai, UAE')}</div></section>` +
-    `<article class="band"><div class="prose">${parts.join('')}</div></article>` +
+    `<article class="band"><div class="prose">${b.cover ? `<figure class="post-fig post-cover"><img src="${p}${b.cover.src}" alt="${E(b.cover.alt)}" fetchpriority="high" decoding="async" width="${b.cover.w || 1600}" height="${b.cover.h || 900}"></figure>` : ''}${parts.join('')}</div></article>` +
     (b.faqs && b.faqs.length ? faqHtml(b.faqs, 'Frequently asked questions') : '') +
     `<section class="band" style="padding-top:0"><div class="wrap"><div class="head"><div><span class="tag">Keep reading</span><h2>More articles</h2></div></div><div class="grid2">${others}</div></div></section>` +
     '</main>' + footer(p) + '</body></html>';

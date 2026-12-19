@@ -215,6 +215,13 @@ function write(file, content) {
 // ---------- start: fresh dist/ with the hand-written source files ----------
 fs.rmSync(OUT, { recursive: true, force: true });
 fs.cpSync(SRC, OUT, { recursive: true });
+// Homepage: show the 3 newest blog posts (internal links so Google finds new posts fast)
+{
+  const hp = path.join(OUT, 'index.html');
+  const cards = LATEST.map(b => `<a class="card hb-card" href="blog/${b.slug}/"><div class="hb-art"><img src="${b.cover ? b.cover.src : 'img/' + b.robot + '.webp'}" alt="${E(b.cover ? b.cover.alt : '')}" loading="lazy" decoding="async" width="1200" height="675"></div><small>${E(b.tag)} · ${fmtDate(b.date)}</small><h3>${E(b.h1)}</h3><span class="hb-go">Read article →</span></a>`).join('');
+  const sec = `<section class="band" id="latest-blog" aria-labelledby="lb-h" style="padding-top:0"><div class="wrap"><div class="head"><div><span class="tag">From the blog</span><h2 id="lb-h">Latest digital marketing &amp; AI tips for Dubai businesses</h2></div><a class="btn btn-ol" href="blog/">All articles</a></div><div class="hb-grid">${cards}</div></div></section>`;
+  fs.writeFileSync(hp, fs.readFileSync(hp, 'utf8').replace('<!--LATEST_POSTS-->', sec));
+}
 
 const pages = ['', 'services/', 'blog/'];
 

@@ -1,0 +1,227 @@
+{
+ "slug": "chatgpt-for-marketing-uae",
+ "date": "2026-12-22",
+ "tag": "AI Marketing",
+ "title": "ChatGPT for Marketing in the UAE: Prompts That Work",
+ "h1": "ChatGPT for Marketing: Prompts and Workflows for UAE Businesses",
+ "desc": "ChatGPT for marketing in the UAE: copy-ready prompts for ads, emails, social posts and SEO briefs, the new Marketing plugin, and quality checks.",
+ "excerpt": "The prompts and simple workflows I use with ChatGPT for ads, emails, social posts and SEO briefs, plus what OpenAI's new Marketing plugin means for small UAE teams.",
+ "cover": {
+  "src": "img/blog/chatgpt-for-marketing-uae/chatgpt-for-marketing-uae-cover.webp",
+  "alt": "Laptop with an AI chat screen on a Dubai office desk at sunset, using ChatGPT for marketing",
+  "w": 1200,
+  "h": 630
+ },
+ "keywords": [
+  "ChatGPT for marketing",
+  "ChatGPT prompts for marketing",
+  "AI content creation Dubai",
+  "ChatGPT for Marketing plugin",
+  "AI copywriting UAE",
+  "ChatGPT ads UAE"
+ ],
+ "body": [
+  [
+   "p",
+   "**ChatGPT for marketing** is now part of the daily routine for many small businesses in Dubai, Abu Dhabi and Sharjah. I use it every week for ad ideas, email drafts, social captions and SEO briefs. But I also see the other side: generic posts that sound like everyone else, wrong facts and offers nobody checked. The tool is not the problem. The prompts and the checks are."
+  ],
+  [
+   "p",
+   "In this guide I share the exact prompts and workflows I use with clients, what changed with OpenAI's new Marketing plugin this month, and a simple quality check so your content still sounds like you."
+  ],
+  [
+   "h2",
+   "What is new with ChatGPT for marketing this month"
+  ],
+  [
+   "p",
+   "On 18 December 2026, OpenAI launched [ChatGPT for Marketing](https://openai.com/index/market-beyond-your-means), built around a new Marketing plugin. You save your brand guidelines, research and past campaigns in a marketing **Space**, connect the tools you already use, and ChatGPT pulls that context in every time you ask for a brief, an ad or an email."
+  ],
+  [
+   "ul",
+   [
+    "**Who can use it:** OpenAI's [help article](https://help.openai.com/en/articles/20001758-getting-started-with-chatgpt-for-marketing) says it is rolling out to eligible Plus, Pro, Business, Enterprise and Edu users, on the web and macOS.",
+    "**Connected tools:** OpenAI lists partners such as Google Drive, Notion, Slack, Canva, Figma, Adobe Creative Cloud, HubSpot, Ahrefs and SurveyMonkey. Some integrations may not be available in every region, so check what works in the UAE before you plan around one.",
+    "**What it fixes:** the biggest weakness of ChatGPT was that it forgot your brand between chats. A shared Space means your tone, offers and audience notes are used every time."
+   ]
+  ],
+  [
+   "p",
+   "There is also news on the paid side. ChatGPT Ads opened self-service buying through Ads Manager in the Middle East and North Africa on [31 August 2026](https://openai.com/index/expanding-access-to-ai-with-chatgpt-ads/), and in November OpenAI added a local reseller so [UAE businesses can get local invoicing and support](https://www.gulftoday.ae/news/2026/11/17/uae-among-44-new-markets-for-openais-chatgpt-expansion). OpenAI says these ads are clearly labelled and do not change ChatGPT's answers. I treat it as a channel to test carefully, not a replacement for Google or Meta."
+  ],
+  [
+   "h2",
+   "Step 1: Give ChatGPT a brand brief before you ask for anything"
+  ],
+  [
+   "p",
+   "Most bad AI content starts with a one-line prompt like \"write an Instagram post for my salon\". ChatGPT has to guess everything, so it guesses average. Before any task, I paste a short brand brief (or save it in a Space or Project):"
+  ],
+  [
+   "quote",
+   "You are the marketing assistant for [business name], a [type of business] in [area, e.g. Al Barsha, Dubai]. Our customers are [who they are, age, nationality mix, language]. We sell [main services] at [price level]. Our tone is [friendly / premium / straight to the point]. We never [use hype words, promise results, mention competitors]. Our main call to action is a WhatsApp message. Ask me questions if anything is missing."
+  ],
+  [
+   "p",
+   "That last line matters. When ChatGPT asks you questions first, the output improves a lot, because it is working from your facts and not from the internet's average."
+  ],
+  [
+   "img",
+   {
+    "src": "img/blog/chatgpt-for-marketing-uae/chatgpt-marketing-campaign-brief-planning-desk.webp",
+    "alt": "Tablet with an AI chat, mood board cards and Arabic coffee on a desk, planning a campaign brief with ChatGPT",
+    "w": 1200,
+    "h": 675
+   }
+  ],
+  [
+   "h2",
+   "ChatGPT prompts for marketing you can copy today"
+  ],
+  [
+   "p",
+   "These are the prompts I use most. Replace the brackets with your details and keep your brand brief at the top of the chat."
+  ],
+  [
+   "h3",
+   "1. Ad copy for Google and Meta"
+  ],
+  [
+   "quote",
+   "Write 10 Google Ads headlines (max 30 characters) and 4 descriptions (max 90 characters) for [service] in [area]. Use the keyword [keyword] in at least 3 headlines. Include one price or offer line: [offer]. No exclamation marks, no claims we cannot prove."
+  ],
+  [
+   "p",
+   "For Meta, I ask for three angles instead of three versions: a problem angle, a result angle and a trust angle. Then I test them against each other. If you run paid ads, my [Meta ads service](/services/ppc-freelancer-dubai/meta-ads-dubai/) page explains how I structure those tests, and my post on [Google Ads cost in Dubai](/blog/google-ads-cost-dubai/) covers budgets."
+  ],
+  [
+   "h3",
+   "2. Emails and WhatsApp follow-ups"
+  ],
+  [
+   "quote",
+   "Write a 3-message follow-up sequence for people who asked about [service] but did not book. Message 1 the same day, message 2 after 2 days, message 3 after 5 days. Each under 60 words, friendly, one clear question at the end. Give an English and an Arabic version."
+  ],
+  [
+   "p",
+   "Always have a native speaker check the Arabic. ChatGPT's Arabic is good, but tone and dialect still need a human, especially for a Gulf audience."
+  ],
+  [
+   "h3",
+   "3. A month of social posts"
+  ],
+  [
+   "quote",
+   "Plan 12 Instagram posts for [business] for January. Mix: 4 educational, 3 behind the scenes, 3 customer questions, 2 offers. For each, give a hook for the first line, a short caption, a Reel or carousel idea, and 5 relevant hashtags. Avoid generic Dubai clichés."
+  ],
+  [
+   "img",
+   {
+    "src": "img/blog/chatgpt-for-marketing-uae/chatgpt-social-media-content-dubai-boutique.webp",
+    "alt": "Phone on a tripod in a Dubai boutique showing social post layouts made with ChatGPT for marketing",
+    "w": 1200,
+    "h": 675
+   }
+  ],
+  [
+   "h3",
+   "4. SEO content briefs"
+  ],
+  [
+   "quote",
+   "Create an SEO brief for a blog post targeting [keyword] for readers in the UAE. Include search intent, a suggested title under 60 characters, H2 and H3 outline, 5 questions people ask, internal links to [your pages], and what would make this post better than the current top results. Do not write the article."
+  ],
+  [
+   "p",
+   "I ask for the brief, not the article, on purpose. The brief is where ChatGPT saves you time. The writing is where your experience, local examples and real numbers make the difference, and that is what Google and AI search tools reward. I explain more in my guide on [ranking in Google AI Overviews](/blog/google-ai-overviews-seo-uae/)."
+  ],
+  [
+   "h2",
+   "A simple weekly workflow for a small UAE team"
+  ],
+  [
+   "ol",
+   [
+    "**Monday (20 minutes):** paste last week's results (top posts, ad numbers, common customer questions) and ask ChatGPT what to repeat, stop and test.",
+    "**Tuesday (40 minutes):** generate the week's posts, ad variations and one email from your brand brief.",
+    "**Wednesday (30 minutes):** edit everything yourself. Add real photos, real prices and one personal detail per post.",
+    "**Thursday:** schedule and publish. Reply to comments and DMs yourself, or with a well-set-up [WhatsApp AI chatbot](/blog/whatsapp-ai-chatbot-business-uae/).",
+    "**Every month:** update your brand brief with new offers and the questions customers keep asking."
+   ]
+  ],
+  [
+   "p",
+   "This is roughly two hours a week instead of a full day. If you want a wider view of the tools that sit next to ChatGPT, see my list of [AI marketing tools for small businesses in the UAE](/blog/ai-marketing-tools-small-business-uae/)."
+  ],
+  [
+   "h2",
+   "Quality checks before you publish anything"
+  ],
+  [
+   "p",
+   "AI saves time only if you do not have to fix mistakes after they go live. I run every piece through this checklist:"
+  ],
+  [
+   "ul",
+   [
+    "**Facts and prices:** check every number, date, price and offer against your own records. ChatGPT can sound confident and still be wrong.",
+    "**Your voice:** read it out loud. If it sounds like a brochure, cut the adjectives and add one real example.",
+    "**Local fit:** check holidays, timings and cultural tone, especially around Ramadan, Eid and National Day.",
+    "**Claims:** no \"best in Dubai\", no guaranteed results, no fake reviews or testimonials.",
+    "**Privacy:** do not paste customer names, phone numbers or chat histories into ChatGPT. The UAE's [Personal Data Protection Law](https://u.ae/about-the-uae/digital-uae/data/data-protection-laws) (Federal Decree-Law No. 45 of 2021) protects personal data. Use anonymised summaries instead, and use a Business or Enterprise workspace if your team shares data.",
+    "**Images:** AI images are fine for ideas and blog visuals, but show your real shop, team and products in ads."
+   ]
+  ],
+  [
+   "img",
+   {
+    "src": "img/blog/chatgpt-for-marketing-uae/chatgpt-content-quality-check-dubai-marina.webp",
+    "alt": "Laptop showing a checklist and highlighted draft at night in Dubai Marina, checking ChatGPT marketing content",
+    "w": 1200,
+    "h": 675
+   }
+  ],
+  [
+   "h2",
+   "Where ChatGPT should not replace you"
+  ],
+  [
+   "p",
+   "ChatGPT is a great junior assistant. It is not your strategist, your designer or your customer service team. It does not know your margins, it has never met your customers, and it cannot tell you which offer will work in Jumeirah versus Deira. Use it to go faster on the work you already understand, and keep the decisions, the relationships and the final edit with a person."
+  ],
+  [
+   "p",
+   "If your team does not have time to build prompts, brand briefs and checks, that is exactly what my [AI content creation service in Dubai](/services/ai-marketing-dubai/ai-content-creation-dubai/) covers: AI speed, edited by a marketer who knows the UAE market."
+  ],
+  [
+   "h2",
+   "Want a ChatGPT marketing setup that sounds like you?"
+  ],
+  [
+   "p",
+   "I'm Shuhaib Latheef, a digital marketing freelancer in Dubai. I can set up your brand brief, prompt library and weekly content workflow, or handle the content for you. Message me on WhatsApp and I'll send you a free plan for your business."
+  ]
+ ],
+ "faqs": [
+  [
+   "Is ChatGPT good for marketing a small business in the UAE?",
+   "Yes, for drafts, ideas, ad variations, emails and SEO briefs. It works best when you give it a clear brand brief and a person checks every fact, price and Arabic translation before publishing."
+  ],
+  [
+   "What is ChatGPT for Marketing?",
+   "It is OpenAI's Marketing plugin, launched on 18 December 2026. It lets you save brand guidelines and research in a marketing Space and connect tools like Canva, HubSpot or Google Drive, so ChatGPT creates briefs, ads and emails with your brand context."
+  ],
+  [
+   "Can ChatGPT write Arabic marketing content?",
+   "It can write good Arabic drafts, and I often ask for English and Arabic versions together. Always have a native Arabic speaker review tone and dialect before it goes live."
+  ],
+  [
+   "Will Google penalise content written with ChatGPT?",
+   "Google focuses on whether content is helpful, not how it was made. Thin, generic AI text rarely ranks. Content with real experience, local examples and checked facts can rank well."
+  ],
+  [
+   "Is it safe to put customer data into ChatGPT?",
+   "Avoid pasting names, phone numbers or chat histories. The UAE's Personal Data Protection Law protects personal data, so use anonymised summaries and a Business or Enterprise workspace for team use."
+  ]
+ ]
+}

@@ -1,0 +1,255 @@
+{
+ "slug": "shopify-store-setup-uae",
+ "date": "2026-12-30",
+ "tag": "Web Design",
+ "title": "Shopify Store Setup UAE: 2027 Step-by-Step Guide",
+ "h1": "Shopify Store Setup in the UAE: A Step-by-Step Guide for 2027",
+ "desc": "Shopify store setup in the UAE made simple: licence, plan, payments, Tabby, shipping, VAT, Arabic and your first marketing steps for 2027.",
+ "excerpt": "Everything I check when I set up a Shopify store for a UAE business in 2027: licence, payments, shipping, VAT, Arabic and the first marketing steps.",
+ "cover": {
+  "src": "img/blog/shopify-store-setup-uae/shopify-store-setup-uae-cover.webp",
+  "alt": "Laptop, order sheets and labelled parcels on a wooden desk, ready for a Shopify store setup in the UAE",
+  "w": 1200,
+  "h": 630
+ },
+ "keywords": [
+  "shopify store setup uae",
+  "shopify payments uae",
+  "start an online store in dubai",
+  "e-commerce vat uae",
+  "arabic shopify store",
+  "shopify shipping uae"
+ ],
+ "body": [
+  [
+   "p",
+   "**Shopify store setup in the UAE** changed a lot in 2026. Shopify Payments finally arrived for more UAE merchants, Arabic became a built-in store language, and WhatsApp marketing moved inside Shopify itself. If you plan to start an online store in Dubai in 2027, the setup steps are simpler than before, but a few local details still decide whether you get paid smoothly."
+  ],
+  [
+   "p",
+   "I build Shopify stores for UAE businesses, and this is the exact order I follow. It is written for small shops, home brands and retailers who want to sell online without wasting money on the wrong plan or apps."
+  ],
+  [
+   "h2",
+   "Before you start: licence, bank account and budget"
+  ],
+  [
+   "p",
+   "Shopify will let anyone open a store, but payment providers will not. Almost every gateway in the UAE asks for a valid trade licence and a business bank account before it pays you out. So sort these first:"
+  ],
+  [
+   "ul",
+   [
+    "**A trade licence that covers online selling.** For a one-person home business in Dubai, the Department of Economy and Tourism (DET) e-Trader licence is the cheapest route, with government fees around AED 1,070 for a professional activity according to DET's fee estimator, as reported by [Virtuzone](https://virtuzone.com/blog/e-trader-licence-dubai/) in December 2026. Eligibility depends on your nationality and activity, so check on Invest in Dubai before you apply. Bigger plans usually need a mainland or free zone company.",
+    "**A UAE business bank account in AED.** You need it for payouts from Shopify Payments or any gateway.",
+    "**A realistic budget.** Plan for the Shopify subscription, a theme, a few apps, product photos and at least one month of ads. My [website design cost guide](/blog/website-design-cost-dubai/) breaks down typical build costs in Dubai."
+   ]
+  ],
+  [
+   "h2",
+   "Step 1: Pick the right Shopify plan for the UAE"
+  ],
+  [
+   "p",
+   "On Shopify's UAE pricing page, Basic is US$24 a month on yearly billing (US$32 monthly), Grow is US$69 (US$92 monthly) and Advanced is US$299 (US$399 monthly). New stores get a 3-day free trial, then US$1 a month for the first three months ([Shopify UAE pricing](https://www.shopify.com/ae-ar/pricing))."
+  ],
+  [
+   "p",
+   "The plan choice in the UAE is really a payments choice, which I explain next. For most new stores I start on Basic and upgrade when monthly sales make the lower fees worth it."
+  ],
+  [
+   "h2",
+   "Step 2: Set up payments (the most important UAE step)"
+  ],
+  [
+   "p",
+   "On 26 August 2026, Shopify announced that **Shopify Payments in the UAE** is generally available to eligible merchants on the Advanced plan, as well as Plus ([Shopify Changelog](https://changelog.shopify.com/)). It works for online sales only, not in-store POS, and supports Visa, Mastercard and Maestro cards plus Apple Pay, Google Pay and Shop Pay ([Shopify Help Center](https://help.shopify.com/en/manual/payments/shopify-payments/supported-countries/united-arab-emirates/payment-methods))."
+  ],
+  [
+   "p",
+   "On Basic or Grow, you connect a third-party gateway instead. Shopify then adds its own fee on top of the gateway's fee: 2% on Basic, 1% on Grow and 0.6% on Advanced, per the pricing page. That extra fee is the main reason a busy store may move up to Advanced."
+  ],
+  [
+   "p",
+   "My simple rule:"
+  ],
+  [
+   "ul",
+   [
+    "**Just starting:** Basic plus a UAE gateway that supports cards and Apple Pay. Compare each provider's rates, payout time and licence rules before you sign.",
+    "**Selling steadily:** do the maths. When the 2% Shopify fee on your monthly sales is bigger than the price difference to Advanced, Advanced with Shopify Payments usually wins.",
+    "**Add buy now, pay later.** Tabby has an official Shopify app that takes payments in AED and SAR from UAE and Saudi shoppers, after you register as a Tabby merchant ([Tabby docs](https://docs.tabby.ai/e-commerce-platforms/shopify)). For fashion, beauty and electronics it can lift basket size.",
+    "**Decide on cash on delivery.** Many UAE shoppers still like it. Turn it on if your margins allow returns and failed deliveries, and confirm COD orders on WhatsApp before you ship."
+   ]
+  ],
+  [
+   "quote",
+   "In the UAE, your payment setup decides your profit more than your theme does."
+  ],
+  [
+   "img",
+   {
+    "src": "img/blog/shopify-store-setup-uae/mobile-payment-card-terminal-uae-online-store.webp",
+    "alt": "Smartphone tap-to-pay at a card terminal, the fast mobile payments UAE shoppers expect from a Shopify store",
+    "w": 1200,
+    "h": 675
+   }
+  ],
+  [
+   "h2",
+   "Step 3: Shipping and delivery in the UAE"
+  ],
+  [
+   "p",
+   "UAE shoppers expect fast delivery, often next day inside the city. Before launch, I set up:"
+  ],
+  [
+   "ol",
+   [
+    "**Shipping zones and rates:** one rate for Dubai, one for other emirates, and a clear free-shipping threshold.",
+    "**A courier connection:** a local courier or an app that creates labels and tracking from your admin. Ask about COD collection fees and how fast they pay you back.",
+    "**A returns policy page:** short, clear and in both English and Arabic.",
+    "**Order updates:** confirmation and shipping emails, plus WhatsApp updates if your audience prefers chat."
+   ]
+  ],
+  [
+   "img",
+   {
+    "src": "img/blog/shopify-store-setup-uae/shopify-shipping-uae-parcels-ready-for-courier.webp",
+    "alt": "Stack of taped cardboard parcels on a shelf, ready for courier pickup from a small UAE online shop",
+    "w": 1200,
+    "h": 675
+   }
+  ],
+  [
+   "h2",
+   "Step 4: VAT basics for UAE e-commerce"
+  ],
+  [
+   "p",
+   "The UAE charges 5% VAT. You must register with the Federal Tax Authority once your taxable supplies and imports pass AED 375,000 in 12 months, or are expected to pass it in the next 30 days. You can register voluntarily above AED 187,500 ([Federal Tax Authority](https://tax.gov.ae/en/services/vat.registration.aspx))."
+  ],
+  [
+   "p",
+   "In Shopify, set your tax settings to show prices including VAT, add your Tax Registration Number to invoices once you have one, and keep your order exports tidy for your accountant. I am not a tax adviser, so confirm your own case with a UAE accountant."
+  ],
+  [
+   "h2",
+   "Step 5: Arabic and English store setup"
+  ],
+  [
+   "p",
+   "Since October 2026, Arabic, Urdu and Hebrew are supported in the Shopify admin and storefronts ([Shopify Changelog](https://changelog.shopify.com/)). That makes an **Arabic Shopify store** much easier than the old app-only route. Still, test your theme in right-to-left mode on a phone before you launch."
+  ],
+  [
+   "ul",
+   [
+    "Write Arabic product titles and descriptions properly. Do not rely only on machine translation for key pages.",
+    "Translate checkout notes, policies, emails and the WhatsApp button text.",
+    "Use separate URLs for each language so Google can index both versions."
+   ]
+  ],
+  [
+   "h2",
+   "Step 6: The apps I actually install"
+  ],
+  [
+   "p",
+   "Fewer apps mean a faster store. My usual starting list is short: a reviews app, a WhatsApp chat button, a courier or shipping app, an email and WhatsApp marketing tool, and Google and Meta sales channels. Shopify Messaging now supports WhatsApp marketing, collecting WhatsApp consent at checkout and WhatsApp automations, all added in 2026 ([Shopify Changelog](https://changelog.shopify.com/)). That can replace one paid app for many small stores."
+  ],
+  [
+   "p",
+   "If you want smarter replies on WhatsApp, my [WhatsApp AI chatbot guide](/blog/whatsapp-ai-chatbot-business-uae/) explains how to answer order questions 24/7."
+  ],
+  [
+   "h2",
+   "Step 7: Get ready for AI shopping"
+  ],
+  [
+   "p",
+   "AI assistants are becoming a real sales channel. In November 2026 Shopify added a setting to manage agentic checkout for ChatGPT, so you can choose whether AI agents can buy your products for shoppers ([Shopify Changelog](https://changelog.shopify.com/)). On 21 December 2026 Shopify also launched Shell, a Shopify Labs app where AI agents build custom tools and pages for your store ([PYMNTS](https://www.pymnts.com/news/retail/2026/shopify-gives-merchants-ai-agents-to-build-custom-software/))."
+  ],
+  [
+   "p",
+   "You do not need to chase every new tool. What helps today is clean product data: clear titles, full specs, sizes, prices in AED, real photos and honest reviews. That helps Google, Meta catalogs and AI assistants show your products. My [GEO guide](/blog/generative-engine-optimization-guide/) explains how AI decides which brands to recommend."
+  ],
+  [
+   "img",
+   {
+    "src": "img/blog/shopify-store-setup-uae/shopify-store-analytics-laptop-tablet-planner.webp",
+    "alt": "Laptop and tablet showing analytics charts beside a planner, tracking the first weeks of a new Shopify store",
+    "w": 1200,
+    "h": 675
+   }
+  ],
+  [
+   "h2",
+   "Step 8: Your first 30 days of marketing"
+  ],
+  [
+   "p",
+   "A new store gets no visitors by itself. This is the launch plan I use:"
+  ],
+  [
+   "ol",
+   [
+    "**Week 1:** set up Google Analytics 4, the Meta pixel and conversions, Google Merchant Center and your Google Business Profile if you have a pickup point.",
+    "**Week 2:** start small [Meta ads](/services/ppc-freelancer-dubai/meta-ads-dubai/) with your best 3 to 5 products and a click-to-WhatsApp option.",
+    "**Week 3:** add Google Shopping or Performance Max with a tight budget, and send a welcome offer to your first email and WhatsApp subscribers.",
+    "**Week 4:** check which products and ads bring sales, cut the rest, and ask every buyer for a review."
+   ]
+  ],
+  [
+   "p",
+   "Timing also matters. Big UAE sale seasons, like the Dubai Shopping Festival, are a great moment to launch offers. My [DSF marketing ideas](/blog/dubai-shopping-festival-marketing-ideas/) post has quick campaign ideas for small shops."
+  ],
+  [
+   "h2",
+   "Common Shopify setup mistakes I see in Dubai"
+  ],
+  [
+   "ul",
+   [
+    "Launching before the payment gateway is approved, so the first ads send people to a store that cannot take money.",
+    "Installing 20 apps in week one and slowing the store on mobile.",
+    "Prices without VAT clarity, or delivery fees that only appear at checkout.",
+    "English-only stores for products that Arabic-speaking customers buy.",
+    "No WhatsApp button, even though most UAE buyers want to ask a quick question first."
+   ]
+  ],
+  [
+   "h2",
+   "Need help with your Shopify store setup in the UAE?"
+  ],
+  [
+   "p",
+   "A good Shopify store setup in the UAE is not about a fancy theme. It is about getting paid easily, delivering fast, speaking your customer's language and starting marketing on day one. If you want me to handle it, see my [Shopify store design service in Dubai](/services/web-designer-dubai/shopify-store-dubai/)."
+  ],
+  [
+   "p",
+   "Message me on WhatsApp and I will send you a free Shopify launch plan for your business."
+  ]
+ ],
+ "faqs": [
+  [
+   "Can I use Shopify Payments in the UAE?",
+   "Yes, for online sales, if you are an eligible merchant on the Advanced or Plus plan. On Basic or Grow you connect a third-party gateway, and Shopify adds a fee of 2% (Basic) or 1% (Grow) per order."
+  ],
+  [
+   "Do I need a trade licence to sell on Shopify in Dubai?",
+   "Shopify itself does not ask for one, but payment providers and banks do, and selling online in Dubai needs a licence. For one-person home businesses, the DET e-Trader licence is often the cheapest option; check eligibility on Invest in Dubai."
+  ],
+  [
+   "How much does a Shopify store cost per month in the UAE?",
+   "Shopify's UAE plans start at US$24 a month on yearly billing for Basic. Add payment fees, apps, a theme if you buy one, and your ad budget."
+  ],
+  [
+   "Does Shopify support Arabic stores?",
+   "Yes. Since October 2026, Arabic is supported in the Shopify admin and storefronts. Always test your theme in right-to-left mode and write key pages in proper Arabic."
+  ],
+  [
+   "When do I need to register for VAT as an online store?",
+   "You must register once your taxable supplies and imports pass AED 375,000 in 12 months, or are expected to within 30 days. Voluntary registration is possible above AED 187,500."
+  ]
+ ]
+}
